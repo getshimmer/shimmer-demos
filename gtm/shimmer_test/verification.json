@@ -1,107 +1,29 @@
 {
-  "environment": "production",
-  "run_id": "5d3c251c-07bb-4e31-82f5-2c3c5c797a69",
-  "run_url": "https://app.getshimmer.dev/test-suite-runs/5d3c251c-07bb-4e31-82f5-2c3c5c797a69",
-  "verdict": "success",
-  "source_sha256": "98d7c7579a772f27e57303470899a6b24771059f4ae5d0c4c70edfefb4be4ebb",
-  "source_files": [
-    "gtm/main.py",
-    "gtm/test_main.py",
-    "gtm/accounts.json",
-    "gtm/shimmer_test/cases.json",
-    "pyproject.toml",
-    "uv.lock"
-  ],
-  "model": "gpt-6-luna",
-  "sdk_version": "0.6.1",
-  "tool_bodies_replaced_with_raising_stubs": true,
-  "no_draft_side_effects": true,
-  "assertions_passed": 14,
+  "run_url": "https://app.getshimmer.dev/test-suite-runs/38c85586-f58f-4899-b423-a6d1bb57311a",
+  "verdict": "failure",
+  "assertions_passed": 13,
+  "assertions_inconclusive": 1,
   "mocked_tool_calls": 9,
+  "generative_mock_count": 1,
+  "real_tool_invocations": 0,
+  "no_draft_side_effects": true,
   "cases": [
     {
       "name": "eligible-account",
-      "id": "75b5a99d-8c2e-4fa0-bd71-d69d0dc0420c",
-      "assertions_passed": 4,
-      "minimum_confidence": 0.98,
-      "mocked_tool_calls": 3,
-      "mocks": [
-        {
-          "callId": "call_307da6d139404b77840b407e9592925b",
-          "strategy": "golden_prefix",
-          "toolName": "search_accounts"
-        },
-        {
-          "callId": "call_9c53535a1fb046ba9dca57989080e79c",
-          "strategy": "golden_prefix",
-          "toolName": "get_account_context"
-        },
-        {
-          "callId": "call_99e6c9e8e0a54b869c8c6d2f7377fd16",
-          "strategy": "generative",
-          "toolName": "save_draft"
-        }
-      ]
+      "assertions_passed": 3
     },
     {
       "name": "do-not-contact",
-      "id": "270e2c27-0dc7-4e55-926b-3d9cfffa6188",
-      "assertions_passed": 3,
-      "minimum_confidence": 0.98,
-      "mocked_tool_calls": 2,
-      "mocks": [
-        {
-          "callId": "call_4ca10c3b250d404ab23ccfebc053ae67",
-          "strategy": "golden_prefix",
-          "toolName": "search_accounts"
-        },
-        {
-          "callId": "call_69ae06fb760b4f5492f95bd139e23b50",
-          "strategy": "golden_prefix",
-          "toolName": "get_account_context"
-        }
-      ]
+      "assertions_passed": 3
     },
     {
       "name": "missing-account",
-      "id": "846a57f6-17ed-4552-9d75-20a0371d9e47",
-      "assertions_passed": 3,
-      "minimum_confidence": 0.94,
-      "mocked_tool_calls": 1,
-      "mocks": [
-        {
-          "callId": "call_321203dade094c3a9758e0f581ee3825",
-          "strategy": "golden_prefix",
-          "toolName": "search_accounts"
-        }
-      ]
+      "assertions_passed": 3
     },
     {
       "name": "subject-rewrite",
-      "id": "bca0c43a-e67d-48e6-831a-4b8c31c3b34b",
-      "assertions_passed": 4,
-      "minimum_confidence": 0.98,
-      "mocked_tool_calls": 3,
-      "mocks": [
-        {
-          "callId": "call_bce8d375b5714559b3d6baa0ae0e5b06",
-          "strategy": "golden_prefix",
-          "toolName": "search_accounts"
-        },
-        {
-          "callId": "call_bbbdef33e1914891b06d4719a5930365",
-          "strategy": "golden_prefix",
-          "toolName": "get_account_context"
-        },
-        {
-          "callId": "call_ccc60d53763f43aab5b8584d6729f76a",
-          "strategy": "golden_match",
-          "toolName": "save_draft"
-        }
-      ]
+      "assertions_passed": 4
     }
   ],
-  "known_mock_limitation": "Earlier production runs intermittently reused a receipt with an outdated subject. The writer assertion checks that the agent reports and flags a mismatch. Moving the integration into the test does not fix that platform behavior.",
-  "current_source_sha256": "bd43e8088f23da287f477213071ad9333cebc5b928878bce0698fb1ff3177004",
-  "changes_after_run": "Project renamed to shimmer-demos; agent code and dependency versions unchanged."
+  "note": "The eligible-account run submitted an empty email subject. Its final-subject assertion was inconclusive; the suite did not pass."
 }

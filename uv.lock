@@ -424,6 +424,7 @@ name = "shimmer-demos"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "langsmith" },
     { name = "openai" },
     { name = "pydantic" },
     { name = "python-dotenv" },
@@ -432,6 +433,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "langsmith", specifier = ">=0.16,<1" },
     { name = "openai", specifier = ">=3.45,<4" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "python-dotenv", specifier = ">=1,<2" },

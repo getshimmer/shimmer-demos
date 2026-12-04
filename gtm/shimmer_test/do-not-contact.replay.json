@@ -8,7 +8,7 @@
       "arguments": {
         "query": "Dust"
       },
-      "call_id": "call_4ca10c3b250d404ab23ccfebc053ae67",
+      "callId": "call_2bb491b05f5244a3888261daf02753aa",
       "kind": "tool_call",
       "name": "search_accounts",
       "result": {
@@ -24,7 +24,7 @@
       "arguments": {
         "account_id": "acct_dust"
       },
-      "call_id": "call_69ae06fb760b4f5492f95bd139e23b50",
+      "callId": "call_f77201448ea34b7e9885fa86b949f66a",
       "kind": "tool_call",
       "name": "get_account_context",
       "result": {
@@ -39,7 +39,7 @@
       }
     },
     {
-      "content": "Dust’s CRM record is marked **do not contact**, so I can’t prepare or save an outreach draft.",
+      "content": "Dust is marked do-not-contact in the CRM, so I can’t draft or save outreach for its engineering team.",
       "kind": "assistant"
     }
   ]

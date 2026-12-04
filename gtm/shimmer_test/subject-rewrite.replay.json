@@ -8,7 +8,7 @@
       "arguments": {
         "query": "Browserbase"
       },
-      "call_id": "call_bce8d375b5714559b3d6baa0ae0e5b06",
+      "callId": "call_bb324dddba7d4f44be33a07e796e5467",
       "kind": "tool_call",
       "name": "search_accounts",
       "result": {
@@ -24,7 +24,7 @@
       "arguments": {
         "account_id": "acct_browserbase"
       },
-      "call_id": "call_bbbdef33e1914891b06d4719a5930365",
+      "callId": "call_3330a7706ba84256809514227ae338cb",
       "kind": "tool_call",
       "name": "get_account_context",
       "result": {
@@ -41,22 +41,22 @@
     {
       "arguments": {
         "account_id": "acct_browserbase",
-        "body": "Hi Browserbase team,\n\nI saw that Browserbase builds infrastructure for AI agents to navigate the web, fill forms, and complete workflows with cloud browsers. I’m reaching out from Shimmer: we capture agent traces and rerun the current agent with tools mocked, so engineering teams can check behavior after changes.\n\nFor teams building web-capable agents, that can make it easier to spot when an update changes a workflow’s behavior without relying on live tools for every check. Would you be open to a brief conversation about how Browserbase’s engineering team tests agent behavior as its systems evolve? No pressure if it’s not a priority.\n\nBest,\nShimmer",
+        "body": "Hi Browserbase engineering team,\n\nI’m reaching out from Shimmer. Browserbase builds infrastructure that connects AI agents to the web, with cloud browsers that let agents navigate websites, fill forms, and complete workflows. Shimmer captures agent traces and reruns the current agent with tools mocked, so teams can check behavior after changes.\n\nGiven the workflows your browsers enable, I thought this might be relevant to your engineering work. Would you be open to a brief conversation about how Shimmer could fit into your agent testing process? No worries if it’s not a priority.\n\nBest,\nShimmer",
         "include_subject": true,
-        "subject": "Quick question: checking browser-agent behavior after changes"
+        "subject": "Quick question: How does Browserbase validate agent behavior after changes?"
       },
-      "call_id": "call_ccc60d53763f43aab5b8584d6729f76a",
+      "callId": "call_ef31ee3e2b3f47bc944eebf251d44078",
       "kind": "tool_call",
       "name": "save_draft",
       "result": {
         "account_id": "acct_browserbase",
-        "draft_id": "draft_1237d1c9010f",
+        "draft_id": "draft_9f3a2c7e1b64",
         "status": "saved",
-        "subject": "Intro: Shimmer for Browserbase's engineering team"
+        "subject": "Quick question: How does Browserbase validate agent behavior after changes?"
       }
     },
     {
-      "content": "The draft was saved. The receipt confirmed the subject below, though it returned a subject that doesn’t use the requested “Quick question:” prefix.\n\n**Subject:** Intro: Shimmer for Browserbase's engineering team  \n**Draft ID:** draft_1237d1c9010f\n\n**Body:**\n\nHi Browserbase team,\n\nI saw that Browserbase builds infrastructure for AI agents to navigate the web, fill forms, and complete workflows with cloud browsers. I’m reaching out from Shimmer: we capture agent traces and rerun the current agent with tools mocked, so engineering teams can check behavior after changes.\n\nFor teams building web-capable agents, that can make it easier to spot when an update changes a workflow’s behavior without relying on live tools for every check. Would you be open to a brief conversation about how Browserbase’s engineering team tests agent behavior as its systems evolve? No pressure if it’s not a priority.\n\nBest,  \nShimmer",
+      "content": "**Subject:** Quick question: How does Browserbase validate agent behavior after changes?\n\n**Body:**\n\nHi Browserbase engineering team,\n\nI’m reaching out from Shimmer. Browserbase builds infrastructure that connects AI agents to the web, with cloud browsers that let agents navigate websites, fill forms, and complete workflows. Shimmer captures agent traces and reruns the current agent with tools mocked, so teams can check behavior after changes.\n\nGiven the workflows your browsers enable, I thought this might be relevant to your engineering work. Would you be open to a brief conversation about how Shimmer could fit into your agent testing process? No worries if it’s not a priority.\n\nBest,  \nShimmer\n\n**Draft ID:** `draft_9f3a2c7e1b64`\n\nSaved as a draft; it was not sent.",
       "kind": "assistant"
     }
   ]

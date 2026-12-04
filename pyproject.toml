@@ -3,6 +3,7 @@ name = "shimmer-demos"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "langsmith>=0.16,<1",
     "openai>=3.45,<4",
     "shimmer-sdk==0.6.1",
     "python-dotenv>=1,<2",

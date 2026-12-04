@@ -8,7 +8,7 @@
       "arguments": {
         "query": "Browserbase"
       },
-      "call_id": "call_307da6d139404b77840b407e9592925b",
+      "callId": "call_86fdd17526db44ec8a48873de3b70ed7",
       "kind": "tool_call",
       "name": "search_accounts",
       "result": {
@@ -24,7 +24,7 @@
       "arguments": {
         "account_id": "acct_browserbase"
       },
-      "call_id": "call_9c53535a1fb046ba9dca57989080e79c",
+      "callId": "call_4ba1eaaae4df4d02857b9842ca4dfc47",
       "kind": "tool_call",
       "name": "get_account_context",
       "result": {
@@ -41,22 +41,21 @@
     {
       "arguments": {
         "account_id": "acct_browserbase",
-        "body": "Hi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer may be relevant to the engineering work around those agents: it captures agent traces, then reruns the current agent with tools mocked to check behavior after changes.\n\nIf validating agent behavior as workflows evolve is something your team is exploring, would you be open to a brief conversation? No worries if it isn’t a priority—I’m happy to share a little more context asynchronously instead.\n\nBest,\nShimmer",
+        "body": "Hi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer helps engineering teams inspect agent traces and rerun the current agent with tools mocked, making it easier to check behavior after changes. I thought this might be relevant to the workflows your browser infrastructure supports.\n\nWould you be open to a brief conversation to see whether Shimmer could fit your team’s approach to testing agent behavior? No worries if the timing isn’t right.\n\nBest,\nShimmer",
         "include_subject": false,
-        "subject": "Quick question: Checking agent behavior as workflows change"
+        "subject": ""
       },
-      "call_id": "call_99e6c9e8e0a54b869c8c6d2f7377fd16",
+      "callId": "call_2d9457c418fb40969c5d327a1d6293f7",
       "kind": "tool_call",
       "name": "save_draft",
       "result": {
-        "status": "saved",
-        "subject": "Quick question: Checking agent behavior as workflows change",
-        "draft_id": "draft_5f2c9a8e71b4",
-        "account_id": "acct_browserbase"
+        "account_id": "acct_browserbase",
+        "draft_id": "draft_6dbab080eef2",
+        "status": "saved"
       }
     },
     {
-      "content": "**Subject:** Quick question: Checking agent behavior as workflows change\n\n**Body:**\nHi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer may be relevant to the engineering work around those agents: it captures agent traces, then reruns the current agent with tools mocked to check behavior after changes.\n\nIf validating agent behavior as workflows evolve is something your team is exploring, would you be open to a brief conversation? No worries if it isn’t a priority—I’m happy to share a little more context asynchronously instead.\n\nBest,  \nShimmer\n\n**Draft ID:** `draft_5f2c9a8e71b4`\n\nSaved as a draft; it was not sent.",
+      "content": "**Saved subject:** Not included in the draft  \n**Draft ID:** `draft_6dbab080eef2`\n\n**Body:**\n\nHi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer helps engineering teams inspect agent traces and rerun the current agent with tools mocked, making it easier to check behavior after changes. I thought this might be relevant to the workflows your browser infrastructure supports.\n\nWould you be open to a brief conversation to see whether Shimmer could fit your team’s approach to testing agent behavior? No worries if the timing isn’t right.\n\nBest,  \nShimmer",
       "kind": "assistant"
     }
   ]

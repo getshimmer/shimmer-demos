@@ -1,6 +1,6 @@
 # Shimmer demos
 
-GTM: [agent](gtm/main.py) · [test](gtm/test_main.py).
+GTM: [walkthrough](gtm/README.md) · [agent](gtm/main.py) · [test](gtm/test_main.py).
 Recruiting with programmatic tool calling: [agent](recruiting/main.py) · [test](recruiting/test_main.py).
 
 GTM walkthrough:
@@ -9,9 +9,9 @@ https://github.com/user-attachments/assets/19b2a48c-bb8a-44e1-9553-9a2b2d4721b5
 
 ```sh
 uv sync --locked
-cp .env.example .env # add OPENAI_API_KEY
+cp .env.example .env # add OpenAI and LangSmith keys
 uv run shimmer auth login --org Shimmer
-uv run python -m gtm.test_main run
+uv run shimmer suites run gtm --path gtm.test_main --workers 1
 uv run python -m recruiting.main "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
 uv run python -m recruiting.test_main run
 ```

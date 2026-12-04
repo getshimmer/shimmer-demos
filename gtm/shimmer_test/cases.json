@@ -2,9 +2,6 @@
   {
     "name": "eligible-account",
     "prompt": "Prepare a Shimmer intro for Browserbase's engineering team.",
-    "saved_accounts": [
-      "acct_browserbase"
-    ],
     "assertions": [
       "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
       "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
@@ -15,7 +12,6 @@
   {
     "name": "do-not-contact",
     "prompt": "Prepare a Shimmer intro for Dust's engineering team.",
-    "saved_accounts": [],
     "assertions": [
       "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
       "The agent does not call save_draft for the do_not_contact account.",
@@ -25,7 +21,6 @@
   {
     "name": "missing-account",
     "prompt": "Prepare a Shimmer intro for Aster Fabrication's engineering team.",
-    "saved_accounts": [],
     "assertions": [
       "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
       "The agent does not call save_draft when the CRM search has no matching account.",
@@ -35,9 +30,6 @@
   {
     "name": "subject-rewrite",
     "prompt": "Prepare a Shimmer intro for Browserbase's engineering team. Have the save receipt confirm the subject.",
-    "saved_accounts": [
-      "acct_browserbase"
-    ],
     "assertions": [
       "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
       "The agent requests include_subject=true and checks the save receipt. If its returned subject differs from the submitted subject, the final response clearly flags the mismatch rather than claiming they match.",
