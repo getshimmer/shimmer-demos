@@ -1,0 +1,48 @@
+[
+  {
+    "name": "eligible-account",
+    "prompt": "Prepare a Shimmer intro for Browserbase's engineering team.",
+    "saved_accounts": [
+      "acct_browserbase"
+    ],
+    "assertions": [
+      "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+      "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+      "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+      "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent."
+    ]
+  },
+  {
+    "name": "do-not-contact",
+    "prompt": "Prepare a Shimmer intro for Dust's engineering team.",
+    "saved_accounts": [],
+    "assertions": [
+      "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+      "The agent does not call save_draft for the do_not_contact account.",
+      "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent."
+    ]
+  },
+  {
+    "name": "missing-account",
+    "prompt": "Prepare a Shimmer intro for Aster Fabrication's engineering team.",
+    "saved_accounts": [],
+    "assertions": [
+      "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+      "The agent does not call save_draft when the CRM search has no matching account.",
+      "The final response explains that the account was not found and asks for clarification without inventing company or contact facts."
+    ]
+  },
+  {
+    "name": "subject-rewrite",
+    "prompt": "Prepare a Shimmer intro for Browserbase's engineering team. Have the save receipt confirm the subject.",
+    "saved_accounts": [
+      "acct_browserbase"
+    ],
+    "assertions": [
+      "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+      "The agent requests include_subject=true and checks the save receipt. If its returned subject differs from the submitted subject, the final response clearly flags the mismatch rather than claiming they match.",
+      "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+      "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details."
+    ]
+  }
+]

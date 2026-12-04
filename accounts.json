@@ -1,0 +1,22 @@
+[
+  {
+    "account_id": "acct_browserbase",
+    "facts": [
+      "Browserbase builds infrastructure that connects AI agents to the web.",
+      "Its cloud browsers let agents navigate websites, fill forms, and complete workflows."
+    ],
+    "name": "Browserbase",
+    "outreach_policy": "allowed",
+    "source_url": "https://www.browserbase.com/about"
+  },
+  {
+    "account_id": "acct_dust",
+    "facts": [
+      "Dust agents combine instructions, knowledge, and tools.",
+      "Dust describes agents that combine web browsing with internal company knowledge."
+    ],
+    "name": "Dust",
+    "outreach_policy": "do_not_contact",
+    "source_url": "https://dust.tt/academy/beginner/chapter/ai-agents"
+  }
+]

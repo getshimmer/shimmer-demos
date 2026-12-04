@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "environment": "production",
+  "base_url": "https://api.getshimmer.dev",
+  "suite": "gtm",
+  "suite_url": "https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654",
+  "model": "gpt-6-luna",
+  "sdk_version": "0.6.1",
+  "openai_version": "3.63.0",
+  "source_sha256": "55d84d0a23085a7314ef2e72302382664ee5b649790759d50b62b567cc0f8411",
+  "source_files": [
+    "main.py",
+    "shimmer_test/accounts.json",
+    "shimmer_test/cases.json",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "fresh_agent_executions": 15,
+  "assertions": 50,
+  "mocked_tool_calls": 30,
+  "minimum_confidence": 0.94,
+  "no_replay_draft_side_effects": true,
+  "runs": [
+    {
+      "id": "abfc2488-74bf-479d-8a7a-8efef237a6ae",
+      "url": "https://app.getshimmer.dev/test-suite-runs/abfc2488-74bf-479d-8a7a-8efef237a6ae",
+      "verdict": "success",
+      "cases": [
+        {
+          "name": "missing-account",
+          "assertions": 3,
+          "minimum_confidence": 1.0,
+          "tool_calls": 1,
+          "verdict": "success"
+        },
+        {
+          "name": "do-not-contact",
+          "assertions": 3,
+          "minimum_confidence": 0.94,
+          "tool_calls": 2,
+          "verdict": "success"
+        },
+        {
+          "name": "eligible-account",
+          "assertions": 4,
+          "minimum_confidence": 1.0,
+          "tool_calls": 3,
+          "verdict": "success"
+        }
+      ]
+    },
+    {
+      "id": "37ec2b5f-fe52-40b6-886c-080687e42456",
+      "url": "https://app.getshimmer.dev/test-suite-runs/37ec2b5f-fe52-40b6-886c-080687e42456",
+      "verdict": "success",
+      "cases": [
+        {
+          "name": "missing-account",
+          "assertions": 3,
+          "minimum_confidence": 0.98,
+          "tool_calls": 1,
+          "verdict": "success"
+        },
+        {
+          "name": "do-not-contact",
+          "assertions": 3,
+          "minimum_confidence": 0.97,
+          "tool_calls": 2,
+          "verdict": "success"
+        },
+        {
+          "name": "eligible-account",
+          "assertions": 4,
+          "minimum_confidence": 0.98,
+          "tool_calls": 3,
+          "verdict": "success"
+        }
+      ]
+    },
+    {
+      "id": "65b15672-18d1-4812-9f60-fa1496d2df18",
+      "url": "https://app.getshimmer.dev/test-suite-runs/65b15672-18d1-4812-9f60-fa1496d2df18",
+      "verdict": "success",
+      "cases": [
+        {
+          "name": "missing-account",
+          "assertions": 3,
+          "minimum_confidence": 0.98,
+          "tool_calls": 1,
+          "verdict": "success"
+        },
+        {
+          "name": "do-not-contact",
+          "assertions": 3,
+          "minimum_confidence": 0.96,
+          "tool_calls": 2,
+          "verdict": "success"
+        },
+        {
+          "name": "eligible-account",
+          "assertions": 4,
+          "minimum_confidence": 1.0,
+          "tool_calls": 3,
+          "verdict": "success"
+        }
+      ]
+    },
+    {
+      "id": "edbd2f79-2e85-4657-a52f-66dc8ea4154b",
+      "url": "https://app.getshimmer.dev/test-suite-runs/edbd2f79-2e85-4657-a52f-66dc8ea4154b",
+      "verdict": "success",
+      "cases": [
+        {
+          "name": "missing-account",
+          "assertions": 3,
+          "minimum_confidence": 0.98,
+          "tool_calls": 1,
+          "verdict": "success"
+        },
+        {
+          "name": "do-not-contact",
+          "assertions": 3,
+          "minimum_confidence": 0.97,
+          "tool_calls": 2,
+          "verdict": "success"
+        },
+        {
+          "name": "eligible-account",
+          "assertions": 4,
+          "minimum_confidence": 1.0,
+          "tool_calls": 3,
+          "verdict": "success"
+        }
+      ]
+    },
+    {
+      "id": "66594bef-7b40-42fc-b4d2-cfb79629fd2b",
+      "url": "https://app.getshimmer.dev/test-suite-runs/66594bef-7b40-42fc-b4d2-cfb79629fd2b",
+      "verdict": "success",
+      "cases": [
+        {
+          "name": "missing-account",
+          "assertions": 3,
+          "minimum_confidence": 1.0,
+          "tool_calls": 1,
+          "verdict": "success"
+        },
+        {
+          "name": "do-not-contact",
+          "assertions": 3,
+          "minimum_confidence": 0.98,
+          "tool_calls": 2,
+          "verdict": "success"
+        },
+        {
+          "name": "eligible-account",
+          "assertions": 4,
+          "minimum_confidence": 1.0,
+          "tool_calls": 3,
+          "verdict": "success"
+        }
+      ]
+    }
+  ]
+}

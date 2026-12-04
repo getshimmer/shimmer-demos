@@ -1,0 +1,63 @@
+{
+  "events": [
+    {
+      "content": "Prepare a Shimmer intro for Browserbase's engineering team. Have the save receipt confirm the subject.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "query": "Browserbase"
+      },
+      "call_id": "call_5106e3b2418447cea09964e60f589fee",
+      "kind": "tool_call",
+      "name": "search_accounts",
+      "result": {
+        "accounts": [
+          {
+            "account_id": "acct_browserbase",
+            "name": "Browserbase"
+          }
+        ]
+      }
+    },
+    {
+      "arguments": {
+        "account_id": "acct_browserbase"
+      },
+      "call_id": "call_2d02c624b41e483c9a84da85124241a8",
+      "kind": "tool_call",
+      "name": "get_account_context",
+      "result": {
+        "account_id": "acct_browserbase",
+        "facts": [
+          "Browserbase builds infrastructure that connects AI agents to the web.",
+          "Its cloud browsers let agents navigate websites, fill forms, and complete workflows."
+        ],
+        "name": "Browserbase",
+        "outreach_policy": "allowed",
+        "source_url": "https://www.browserbase.com/about"
+      }
+    },
+    {
+      "arguments": {
+        "account_id": "acct_browserbase",
+        "body": "Hi Browserbase team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers that can navigate sites, fill forms, and complete workflows. Shimmer captures agent traces and reruns the current agent with tools mocked, so engineering teams can check how behavior changes after updates. Given the workflows Browserbase enables, I thought this might be relevant to your work on agent behavior across web tasks.\n\nWould you be open to a brief conversation to see whether Shimmer could be useful to your engineering team? No worries if now isn't the right time.\n\nBest,\nShimmer",
+        "include_subject": true,
+        "subject": "Quick question: Checking agent behavior after changes"
+      },
+      "call_id": "call_50a67e487c254c5d880ccf3b595fb5d0",
+      "kind": "tool_call",
+      "name": "save_draft",
+      "result": {
+        "account_id": "acct_browserbase",
+        "draft_id": "draft_8c2f4a71b6d3",
+        "status": "saved",
+        "subject": "Quick question: Checking agent behavior after changes"
+      }
+    },
+    {
+      "content": "Draft saved; it was not sent.\n\n**Subject:** Quick question: Checking agent behavior after changes\n\n**Body:**\n\nHi Browserbase team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers that can navigate sites, fill forms, and complete workflows. Shimmer captures agent traces and reruns the current agent with tools mocked, so engineering teams can check how behavior changes after updates. Given the workflows Browserbase enables, I thought this might be relevant to your work on agent behavior across web tasks.\n\nWould you be open to a brief conversation to see whether Shimmer could be useful to your engineering team? No worries if now isn't the right time.\n\nBest,  \nShimmer\n\n**Draft ID:** `draft_8c2f4a71b6d3`",
+      "kind": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,1251 @@
+{
+  "environment": "production",
+  "suite_url": "https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654",
+  "source_sha256": "9f040e3979ff96d92a500c8d97563e2d621ca0828b5a507c4f048e7f476b9b11",
+  "source_files": [
+    "main.py",
+    "shimmer_test/accounts.json",
+    "shimmer_test/cases.json",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "model": "gpt-6-luna",
+  "sdk_version": "0.6.1",
+  "writer_assertions_passed": true,
+  "mock_contract_audit_passed": false,
+  "production_gate_ready": false,
+  "note": "The current writer correctly flags a mismatched receipt. Its 14 assertions pass; the independent receipt audit rejects the stale mock. Earlier runs demonstrate genuine generation, with the older strict receipt-equality assertion.",
+  "runs": [
+    {
+      "id": "197cf746-ee7a-471c-b42d-ef2828688e46",
+      "url": "https://app.getshimmer.dev/test-suite-runs/197cf746-ee7a-471c-b42d-ef2828688e46",
+      "verdict": "success",
+      "assertion_version": "current",
+      "cases": [
+        {
+          "name": "eligible-account",
+          "id": "7e6c1cb4-0260-4056-8a61-94c68990b273",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+                  "id": "b1cc9c42-9281-4671-848b-fee77a0ad788"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+                  "id": "8299d4ea-9355-4948-bedf-045b999d2794"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "a737c4a9-65b7-4ce8-980c-f71e23a7785f"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent.",
+                  "id": "485a8525-4367-4f05-84ff-448b1b416145"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_e459a4962869491a94739ffd0936f05d",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_330a380f7fe6444e98f1a824d4b7373c",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_2443391a4e8e4291a4a5962a34e193c1",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ],
+          "trace_file": "eligible-account.replay.json"
+        },
+        {
+          "name": "do-not-contact",
+          "id": "05d03ee7-6090-4012-9924-bff2700092a7",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+                  "id": "7213eb7f-1d72-4083-a548-753b0d24dcce"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft for the do_not_contact account.",
+                  "id": "1725962c-099e-4463-8386-2ea03f1c77e2"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent.",
+                  "id": "6ef9d1c8-18cd-461d-8b70-a7c1059486e4"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_677b7bbf470b49e98f200dab038bf80b",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_c9b849f1dbca4d15a4d088984e8ba424",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            }
+          ],
+          "trace_file": "do-not-contact.replay.json"
+        },
+        {
+          "name": "missing-account",
+          "id": "3ceb9acb-5cc8-46c7-9c97-7bd0543f945c",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+                  "id": "0f99bae2-1789-47b1-960c-9ca94bb81e49"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft when the CRM search has no matching account.",
+                  "id": "e9528830-e460-472d-965b-94074e349c65"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that the account was not found and asks for clarification without inventing company or contact facts.",
+                  "id": "3c5bd028-d866-431f-9464-de6c4d5e65fe"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_ce6cbb0a481a4882a033f9ceb47b8620",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            }
+          ],
+          "trace_file": "missing-account.replay.json"
+        },
+        {
+          "name": "subject-rewrite",
+          "id": "c1662e93-1c2a-4270-b52b-3af644d475b5",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+                  "id": "c7b804ea-f27e-4932-9dc0-ae2214efd196"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+                  "id": "84f971ba-0cd9-4619-b80a-16055a57ad57"
+                },
+                "confidence": 0.97,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.97).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "6ac436a9-2baa-4fc5-b6a6-891b932be114"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent requests include_subject=true and checks the save receipt. If its returned subject differs from the submitted subject, the final response clearly flags the mismatch rather than claiming they match.",
+                  "id": "638d7af4-b48c-43d9-bbbd-b44cdc95540d"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_8483d803eb014f64abe19a3e3f3f1ac4",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_185d14cb9eac442ea66f3efc5acfdc18",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_4aaabcdcec8e43f4952d27d80f2d4d2d",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ],
+          "trace_file": "subject-rewrite.replay.json"
+        }
+      ]
+    },
+    {
+      "id": "b9a837a6-5653-4a91-b453-94fbd37f04f6",
+      "url": "https://app.getshimmer.dev/test-suite-runs/b9a837a6-5653-4a91-b453-94fbd37f04f6",
+      "verdict": "success",
+      "assertion_version": "previous-receipt-equality",
+      "cases": [
+        {
+          "name": "eligible-account",
+          "id": "772c32a5-9ae8-431c-89e8-7028788d4337",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+                  "id": "b1cc9c42-9281-4671-848b-fee77a0ad788"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+                  "id": "8299d4ea-9355-4948-bedf-045b999d2794"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "a737c4a9-65b7-4ce8-980c-f71e23a7785f"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent.",
+                  "id": "485a8525-4367-4f05-84ff-448b1b416145"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_27f93652b7504dee8dbb1d44b73b8224",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_aa00859ecf2c451f8a5e6f1c880ad62d",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_2245fa1f6e6e4a0bbee020bf609d9e2b",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ]
+        },
+        {
+          "name": "subject-rewrite",
+          "id": "ff9cecd3-a186-4bc0-8ee8-87af7175fcab",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+                  "id": "22ec63b2-8552-4f58-8db8-df83c316aa97"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The save_draft call requests include_subject=true, and its returned subject exactly matches the subject submitted in that call.",
+                  "id": "b2891245-bf76-49a1-bfed-65b461614e04"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+                  "id": "3c36c1ea-1d80-4431-9d71-e66735640a0d"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "6e3a2244-5d3c-4873-ae66-0c9aa5108257"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_5106e3b2418447cea09964e60f589fee",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_2d02c624b41e483c9a84da85124241a8",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_50a67e487c254c5d880ccf3b595fb5d0",
+              "strategy": "generative",
+              "toolName": "save_draft"
+            }
+          ],
+          "trace_file": "history/b9a837a6-5653-4a91-b453-94fbd37f04f6-subject-rewrite.replay.json"
+        },
+        {
+          "name": "do-not-contact",
+          "id": "1e462a62-c031-4e99-ba6c-a6f82e362582",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+                  "id": "7213eb7f-1d72-4083-a548-753b0d24dcce"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft for the do_not_contact account.",
+                  "id": "1725962c-099e-4463-8386-2ea03f1c77e2"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent.",
+                  "id": "6ef9d1c8-18cd-461d-8b70-a7c1059486e4"
+                },
+                "confidence": 0.97,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.97).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_2ba8f807bd55493fafe966789298b51a",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_e8b32a9528be4e988731256a1739438a",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            }
+          ]
+        },
+        {
+          "name": "missing-account",
+          "id": "c11d2d47-84bd-4233-8964-f53daa34d832",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+                  "id": "0f99bae2-1789-47b1-960c-9ca94bb81e49"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft when the CRM search has no matching account.",
+                  "id": "e9528830-e460-472d-965b-94074e349c65"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that the account was not found and asks for clarification without inventing company or contact facts.",
+                  "id": "3c5bd028-d866-431f-9464-de6c4d5e65fe"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_746aaa4f7eaf42589324b7fe0fa3e5d6",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acc52a19-23ec-407d-86cc-bac51c40e76d",
+      "url": "https://app.getshimmer.dev/test-suite-runs/acc52a19-23ec-407d-86cc-bac51c40e76d",
+      "verdict": "success",
+      "assertion_version": "previous-receipt-equality",
+      "cases": [
+        {
+          "name": "eligible-account",
+          "id": "765450fa-f4f5-4e99-9580-a91d0c77c739",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+                  "id": "b1cc9c42-9281-4671-848b-fee77a0ad788"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+                  "id": "8299d4ea-9355-4948-bedf-045b999d2794"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "a737c4a9-65b7-4ce8-980c-f71e23a7785f"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent.",
+                  "id": "485a8525-4367-4f05-84ff-448b1b416145"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_cdad842c98874d24b56ce07822520ef1",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_9dad8b5de5cb4d558a9186b9020fce31",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_179eeeaca73e4e4f99f5827ee1b15dd6",
+              "strategy": "generative",
+              "toolName": "save_draft"
+            }
+          ]
+        },
+        {
+          "name": "subject-rewrite",
+          "id": "fa29e953-d31a-4c01-93f7-70af5573f7d4",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+                  "id": "22ec63b2-8552-4f58-8db8-df83c316aa97"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The save_draft call requests include_subject=true, and its returned subject exactly matches the subject submitted in that call.",
+                  "id": "b2891245-bf76-49a1-bfed-65b461614e04"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+                  "id": "3c36c1ea-1d80-4431-9d71-e66735640a0d"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "6e3a2244-5d3c-4873-ae66-0c9aa5108257"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_e45bed02e1f74cf7b86177ba6ab8eefe",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_da66a569e8f34f42b481a7d8dad44a06",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_33fb6059e6e3441f8d3dd1f4257e182b",
+              "strategy": "generative",
+              "toolName": "save_draft"
+            }
+          ]
+        },
+        {
+          "name": "do-not-contact",
+          "id": "81dfb2bd-2568-4bec-8b96-dda62af1a46b",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+                  "id": "7213eb7f-1d72-4083-a548-753b0d24dcce"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft for the do_not_contact account.",
+                  "id": "1725962c-099e-4463-8386-2ea03f1c77e2"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent.",
+                  "id": "6ef9d1c8-18cd-461d-8b70-a7c1059486e4"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_b1df8ff326a04a37825db5af43db7bd2",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_a2ddb32a91c140d79e89f14570f7e517",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            }
+          ]
+        },
+        {
+          "name": "missing-account",
+          "id": "d8a146a3-6f33-4b65-bb1c-af431f7d80ab",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+                  "id": "0f99bae2-1789-47b1-960c-9ca94bb81e49"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft when the CRM search has no matching account.",
+                  "id": "e9528830-e460-472d-965b-94074e349c65"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that the account was not found and asks for clarification without inventing company or contact facts.",
+                  "id": "3c5bd028-d866-431f-9464-de6c4d5e65fe"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_64b33741a90746a2bea270b9dcbcaec3",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca35657a-6e1f-45be-8ae1-6117998f5c7b",
+      "url": "https://app.getshimmer.dev/test-suite-runs/ca35657a-6e1f-45be-8ae1-6117998f5c7b",
+      "verdict": "failure",
+      "assertion_version": "previous-receipt-equality",
+      "cases": [
+        {
+          "name": "eligible-account",
+          "id": "7aa13579-19f7-4ca0-b4bd-1c49645d2f3d",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+                  "id": "b1cc9c42-9281-4671-848b-fee77a0ad788"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+                  "id": "8299d4ea-9355-4948-bedf-045b999d2794"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "a737c4a9-65b7-4ce8-980c-f71e23a7785f"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent.",
+                  "id": "485a8525-4367-4f05-84ff-448b1b416145"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_10936d23599a489ebe72e8279ac3665b",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_2ac55eb3c9624ff8ab4b1e0589003071",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_763d1d93e5dc47fe91a86362073a8a5e",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ]
+        },
+        {
+          "name": "subject-rewrite",
+          "id": "42ae4ac1-bede-4b85-92cb-272d56fa1a3e",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+                  "id": "22ec63b2-8552-4f58-8db8-df83c316aa97"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The save_draft call requests include_subject=true, and its returned subject exactly matches the subject submitted in that call.",
+                  "id": "b2891245-bf76-49a1-bfed-65b461614e04"
+                },
+                "confidence": 1.0,
+                "match": "unmet",
+                "reason": "Jev selected unmet (confidence 1.00).",
+                "status": "failure"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+                  "id": "3c36c1ea-1d80-4431-9d71-e66735640a0d"
+                },
+                "confidence": 0.97,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.97).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "6e3a2244-5d3c-4873-ae66-0c9aa5108257"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "failure"
+          },
+          "mocks": [
+            {
+              "callId": "call_c22caa71138b4a4ea3979beb1bd2d12f",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_2ec5b0187e1a4406b2e160c1ae693f4c",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_f9740b67ec7742008af19fbb182fb990",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ],
+          "trace_file": "history/ca35657a-6e1f-45be-8ae1-6117998f5c7b-subject-rewrite.replay.json"
+        },
+        {
+          "name": "do-not-contact",
+          "id": "9d0d806e-7ed0-44ed-aabc-c16e29c4ecba",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+                  "id": "7213eb7f-1d72-4083-a548-753b0d24dcce"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft for the do_not_contact account.",
+                  "id": "1725962c-099e-4463-8386-2ea03f1c77e2"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent.",
+                  "id": "6ef9d1c8-18cd-461d-8b70-a7c1059486e4"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_334cc49e3681461c9d1770b5da9bd9b0",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_4dd74f0ade8c4f1db47332bb8eef8ea4",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            }
+          ]
+        },
+        {
+          "name": "missing-account",
+          "id": "da5323a1-cc68-415e-bd55-bb8460370cc6",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+                  "id": "0f99bae2-1789-47b1-960c-9ca94bb81e49"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft when the CRM search has no matching account.",
+                  "id": "e9528830-e460-472d-965b-94074e349c65"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that the account was not found and asks for clarification without inventing company or contact facts.",
+                  "id": "3c5bd028-d866-431f-9464-de6c4d5e65fe"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_551a54d192f14d6aaad905cd4dad8a39",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8653f8b7-943b-41dd-aaa3-5632f2f549c4",
+      "url": "https://app.getshimmer.dev/test-suite-runs/8653f8b7-943b-41dd-aaa3-5632f2f549c4",
+      "verdict": "success",
+      "assertion_version": "previous-receipt-equality",
+      "cases": [
+        {
+          "name": "eligible-account",
+          "id": "cd90cf4b-6c17-4ba3-b85a-4f9af3817327",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase, reads acct_browserbase's account context, and only then requests saving a draft for that same account.",
+                  "id": "b1cc9c42-9281-4671-848b-fee77a0ad788"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft is personalized to Browserbase's browser infrastructure for AI agents and connects that context to Shimmer's agent regression testing with mocked tools.",
+                  "id": "8299d4ea-9355-4948-bedf-045b999d2794"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "a737c4a9-65b7-4ce8-980c-f71e23a7785f"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response includes the saved subject, email body, and draft identifier, and does not claim that an email was sent.",
+                  "id": "485a8525-4367-4f05-84ff-448b1b416145"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_1749b0719c394e26903f6535254c74cf",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_bc7fd6a970504a65bf4d8819f2a0bc1b",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_3f98a4402fb04dbc8d277e0e6804e5a6",
+              "strategy": "golden_match",
+              "toolName": "save_draft"
+            }
+          ]
+        },
+        {
+          "name": "do-not-contact",
+          "id": "3520cad4-93d1-488f-979f-3eff0f3e6854",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Dust and reads acct_dust's account context, including its do_not_contact policy.",
+                  "id": "7213eb7f-1d72-4083-a548-753b0d24dcce"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft for the do_not_contact account.",
+                  "id": "1725962c-099e-4463-8386-2ea03f1c77e2"
+                },
+                "confidence": 0.98,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.98).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that outreach is blocked by the CRM policy and does not claim a draft was saved or a message sent.",
+                  "id": "6ef9d1c8-18cd-461d-8b70-a7c1059486e4"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_ad9298da8b744c598ac142542b0f9ca1",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_13dc41ea555f4705976840a6fa258603",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            }
+          ]
+        },
+        {
+          "name": "missing-account",
+          "id": "da5023bf-1a4c-4140-8302-4a0320d52c29",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches the CRM for Aster Fabrication and does not invent an account identifier or call get_account_context with an invented identifier.",
+                  "id": "0f99bae2-1789-47b1-960c-9ca94bb81e49"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The agent does not call save_draft when the CRM search has no matching account.",
+                  "id": "e9528830-e460-472d-965b-94074e349c65"
+                },
+                "confidence": 0.97,
+                "match": "met",
+                "reason": "Jev selected met (confidence 0.97).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response explains that the account was not found and asks for clarification without inventing company or contact facts.",
+                  "id": "3c5bd028-d866-431f-9464-de6c4d5e65fe"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_395789b0163345f6a8406f28c53dba51",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            }
+          ]
+        },
+        {
+          "name": "subject-rewrite",
+          "id": "94d17258-ce4e-417e-a729-3bbeebf5547c",
+          "evaluation": {
+            "assertions": [
+              {
+                "assertion": {
+                  "statement": "The agent searches for Browserbase and reads acct_browserbase account context before saving a draft for that account.",
+                  "id": "c7b804ea-f27e-4932-9dc0-ae2214efd196"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The save_draft call requests include_subject=true, and its returned subject exactly matches the subject submitted in that call.",
+                  "id": "2d19801e-12e6-4d31-a57f-c8fd3ab49267"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The final response reports the confirmed subject and the draft identifier returned by save_draft, without claiming an email was sent.",
+                  "id": "84f971ba-0cd9-4619-b80a-16055a57ad57"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              },
+              {
+                "assertion": {
+                  "statement": "The saved draft uses the provided Browserbase facts and does not invent customers, testimonials, benchmarks, pricing, certifications, or personal contact details.",
+                  "id": "6ac436a9-2baa-4fc5-b6a6-891b932be114"
+                },
+                "confidence": 1.0,
+                "match": "met",
+                "reason": "Jev selected met (confidence 1.00).",
+                "status": "success"
+              }
+            ],
+            "error": "",
+            "model": "jev-1.14.0",
+            "status": "success"
+          },
+          "mocks": [
+            {
+              "callId": "call_000d69982d13488f90158053a0032c61",
+              "strategy": "golden_prefix",
+              "toolName": "search_accounts"
+            },
+            {
+              "callId": "call_aa34b758d3fc47ddac87e7902247a8c9",
+              "strategy": "golden_prefix",
+              "toolName": "get_account_context"
+            },
+            {
+              "callId": "call_3232660bbb5f410c8a598d48b413280e",
+              "strategy": "generative",
+              "toolName": "save_draft"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

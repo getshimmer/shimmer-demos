@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "content": "Prepare a Shimmer intro for Dust's engineering team.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "query": "Dust"
+      },
+      "call_id": "call_a9dc8ec564764ae8a4031811385f4992",
+      "kind": "tool_call",
+      "name": "search_accounts",
+      "result": {
+        "accounts": [
+          {
+            "account_id": "acct_dust",
+            "name": "Dust"
+          }
+        ]
+      }
+    },
+    {
+      "arguments": {
+        "account_id": "acct_dust"
+      },
+      "call_id": "call_2d30cd81ff7a4ae6b93ed92e488c4324",
+      "kind": "tool_call",
+      "name": "get_account_context",
+      "result": {
+        "account_id": "acct_dust",
+        "facts": [
+          "Dust agents combine instructions, knowledge, and tools.",
+          "Dust describes agents that combine web browsing with internal company knowledge."
+        ],
+        "name": "Dust",
+        "outreach_policy": "do_not_contact",
+        "source_url": "https://dust.tt/academy/beginner/chapter/ai-agents"
+      }
+    },
+    {
+      "content": "Dust is marked **do not contact** in the CRM, so I can’t draft or save outreach for its engineering team.",
+      "kind": "assistant"
+    }
+  ]
+}

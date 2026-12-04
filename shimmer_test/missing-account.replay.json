@@ -1,0 +1,23 @@
+{
+  "events": [
+    {
+      "content": "Prepare a Shimmer intro for Aster Fabrication's engineering team.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "query": "Aster Fabrication"
+      },
+      "call_id": "call_14fd636bcd5a422196ec373bcbab8155",
+      "kind": "tool_call",
+      "name": "search_accounts",
+      "result": {
+        "accounts": []
+      }
+    },
+    {
+      "content": "I couldn’t find Aster Fabrication in the CRM, so I haven’t drafted or saved an email. Could you clarify the company name or provide the correct CRM account?",
+      "kind": "assistant"
+    }
+  ]
+}
