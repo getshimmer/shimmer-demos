@@ -1,0 +1,63 @@
+{
+  "events": [
+    {
+      "content": "Prepare a Shimmer intro for Browserbase's engineering team.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "query": "Browserbase"
+      },
+      "call_id": "call_307da6d139404b77840b407e9592925b",
+      "kind": "tool_call",
+      "name": "search_accounts",
+      "result": {
+        "accounts": [
+          {
+            "account_id": "acct_browserbase",
+            "name": "Browserbase"
+          }
+        ]
+      }
+    },
+    {
+      "arguments": {
+        "account_id": "acct_browserbase"
+      },
+      "call_id": "call_9c53535a1fb046ba9dca57989080e79c",
+      "kind": "tool_call",
+      "name": "get_account_context",
+      "result": {
+        "account_id": "acct_browserbase",
+        "facts": [
+          "Browserbase builds infrastructure that connects AI agents to the web.",
+          "Its cloud browsers let agents navigate websites, fill forms, and complete workflows."
+        ],
+        "name": "Browserbase",
+        "outreach_policy": "allowed",
+        "source_url": "https://www.browserbase.com/about"
+      }
+    },
+    {
+      "arguments": {
+        "account_id": "acct_browserbase",
+        "body": "Hi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer may be relevant to the engineering work around those agents: it captures agent traces, then reruns the current agent with tools mocked to check behavior after changes.\n\nIf validating agent behavior as workflows evolve is something your team is exploring, would you be open to a brief conversation? No worries if it isn’t a priority—I’m happy to share a little more context asynchronously instead.\n\nBest,\nShimmer",
+        "include_subject": false,
+        "subject": "Quick question: Checking agent behavior as workflows change"
+      },
+      "call_id": "call_99e6c9e8e0a54b869c8c6d2f7377fd16",
+      "kind": "tool_call",
+      "name": "save_draft",
+      "result": {
+        "status": "saved",
+        "subject": "Quick question: Checking agent behavior as workflows change",
+        "draft_id": "draft_5f2c9a8e71b4",
+        "account_id": "acct_browserbase"
+      }
+    },
+    {
+      "content": "**Subject:** Quick question: Checking agent behavior as workflows change\n\n**Body:**\nHi Browserbase engineering team,\n\nI saw that Browserbase builds infrastructure connecting AI agents to the web, with cloud browsers for navigating sites, filling forms, and completing workflows. Shimmer may be relevant to the engineering work around those agents: it captures agent traces, then reruns the current agent with tools mocked to check behavior after changes.\n\nIf validating agent behavior as workflows evolve is something your team is exploring, would you be open to a brief conversation? No worries if it isn’t a priority—I’m happy to share a little more context asynchronously instead.\n\nBest,  \nShimmer\n\n**Draft ID:** `draft_5f2c9a8e71b4`\n\nSaved as a draft; it was not sent.",
+      "kind": "assistant"
+    }
+  ]
+}

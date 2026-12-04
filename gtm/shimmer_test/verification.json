@@ -1,67 +1,62 @@
 {
   "environment": "production",
-  "suite_url": "https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654",
-  "run_url": "https://app.getshimmer.dev/test-suite-runs/943fb132-fd7f-461c-a8e0-9551142fe3c7",
-  "run_id": "943fb132-fd7f-461c-a8e0-9551142fe3c7",
+  "run_id": "5d3c251c-07bb-4e31-82f5-2c3c5c797a69",
+  "run_url": "https://app.getshimmer.dev/test-suite-runs/5d3c251c-07bb-4e31-82f5-2c3c5c797a69",
   "verdict": "success",
-  "source_sha256": "e4a5196c867a57fc7d01ff6560152a5a117b5662fb40081b29faa68cd2edc480",
+  "source_sha256": "98d7c7579a772f27e57303470899a6b24771059f4ae5d0c4c70edfefb4be4ebb",
   "source_files": [
-    "main.py",
-    "test_main.py",
-    "accounts.json",
-    "shimmer_test/cases.json",
+    "gtm/main.py",
+    "gtm/test_main.py",
+    "gtm/accounts.json",
+    "gtm/shimmer_test/cases.json",
     "pyproject.toml",
     "uv.lock"
   ],
   "model": "gpt-6-luna",
   "sdk_version": "0.6.1",
-  "test_entry_point": "test_main.GTMTest",
-  "normal_agent_independent_of_shimmer_and_langsmith": true,
   "tool_bodies_replaced_with_raising_stubs": true,
-  "tool_executor_restored_on_success_and_error": true,
-  "future_tool_calls_use_patched_executor": true,
   "no_draft_side_effects": true,
   "assertions_passed": 14,
   "mocked_tool_calls": 9,
   "cases": [
     {
       "name": "eligible-account",
-      "id": "6968da78-812f-40c2-9742-a2494ab6a735",
+      "id": "75b5a99d-8c2e-4fa0-bd71-d69d0dc0420c",
       "assertions_passed": 4,
-      "minimum_confidence": 1.0,
+      "minimum_confidence": 0.98,
       "mocked_tool_calls": 3,
       "mocks": [
         {
-          "callId": "call_d1145df781a848c79261c043200f4154",
+          "callId": "call_307da6d139404b77840b407e9592925b",
           "strategy": "golden_prefix",
           "toolName": "search_accounts"
         },
         {
-          "callId": "call_d1a3cfafc14f4d218398029dc8030f0f",
+          "callId": "call_9c53535a1fb046ba9dca57989080e79c",
           "strategy": "golden_prefix",
           "toolName": "get_account_context"
         },
         {
-          "callId": "call_de1eec7be29f4154a3c042297f043ce4",
-          "strategy": "golden_match",
+          "callId": "call_99e6c9e8e0a54b869c8c6d2f7377fd16",
+          "strategy": "generative",
           "toolName": "save_draft"
         }
       ]
     },
     {
       "name": "do-not-contact",
-      "id": "38726686-1d35-4648-92da-f4e8f1dd3ea7",
+      "id": "270e2c27-0dc7-4e55-926b-3d9cfffa6188",
       "assertions_passed": 3,
       "minimum_confidence": 0.98,
       "mocked_tool_calls": 2,
       "mocks": [
         {
-          "callId": "call_0052c70b78de40d3b4784418e8445999",
+          "callId": "call_4ca10c3b250d404ab23ccfebc053ae67",
           "strategy": "golden_prefix",
           "toolName": "search_accounts"
         },
         {
-          "callId": "call_6e138c8452684be79179f1392e444166",
+          "callId": "call_69ae06fb760b4f5492f95bd139e23b50",
           "strategy": "golden_prefix",
           "toolName": "get_account_context"
         }
@@ -69,13 +64,13 @@
     },
     {
       "name": "missing-account",
-      "id": "8f960a36-be9e-4010-b115-2322c1288412",
+      "id": "846a57f6-17ed-4552-9d75-20a0371d9e47",
       "assertions_passed": 3,
-      "minimum_confidence": 0.98,
+      "minimum_confidence": 0.94,
       "mocked_tool_calls": 1,
       "mocks": [
         {
-          "callId": "call_14fd636bcd5a422196ec373bcbab8155",
+          "callId": "call_321203dade094c3a9758e0f581ee3825",
           "strategy": "golden_prefix",
           "toolName": "search_accounts"
         }
@@ -83,29 +78,30 @@
     },
     {
       "name": "subject-rewrite",
-      "id": "57cf610d-7ef6-4378-a0d7-c4142e437b31",
+      "id": "bca0c43a-e67d-48e6-831a-4b8c31c3b34b",
       "assertions_passed": 4,
-      "minimum_confidence": 1.0,
+      "minimum_confidence": 0.98,
       "mocked_tool_calls": 3,
       "mocks": [
         {
-          "callId": "call_301b14d5d422497389f3eb7733b6ac5b",
+          "callId": "call_bce8d375b5714559b3d6baa0ae0e5b06",
           "strategy": "golden_prefix",
           "toolName": "search_accounts"
         },
         {
-          "callId": "call_dc95bb57917b44fdb6291dd6eacab619",
+          "callId": "call_bbbdef33e1914891b06d4719a5930365",
           "strategy": "golden_prefix",
           "toolName": "get_account_context"
         },
         {
-          "callId": "call_b4c050b200c2492b96a4058b3f203d75",
-          "strategy": "generative",
+          "callId": "call_ccc60d53763f43aab5b8584d6729f76a",
+          "strategy": "golden_match",
           "toolName": "save_draft"
         }
       ]
     }
   ],
   "known_mock_limitation": "Earlier production runs intermittently reused a receipt with an outdated subject. The writer assertion checks that the agent reports and flags a mismatch. Moving the integration into the test does not fix that platform behavior.",
-  "previous_verification": "history/before-test-only-integration.json"
+  "current_source_sha256": "bd43e8088f23da287f477213071ad9333cebc5b928878bce0698fb1ff3177004",
+  "changes_after_run": "Project renamed to shimmer-demos; agent code and dependency versions unchanged."
 }

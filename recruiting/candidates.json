@@ -1,0 +1,34 @@
+[
+  {
+    "candidate_id": "cand_morgan",
+    "facts": ["Built a Django API for an event-ingestion service.", "Designed PostgreSQL indexes and query plans for operational dashboards."],
+    "name": "Morgan Lee",
+    "outreach_policy": "allowed",
+    "skills": ["Python", "PostgreSQL", "Django"],
+    "title": "Backend engineer"
+  },
+  {
+    "candidate_id": "cand_taylor",
+    "facts": ["Developed Python services for asynchronous job processing.", "Maintained PostgreSQL schemas and database migrations."],
+    "name": "Taylor Reed",
+    "outreach_policy": "do_not_contact",
+    "skills": ["Python", "PostgreSQL", "FastAPI"],
+    "title": "Backend engineer"
+  },
+  {
+    "candidate_id": "cand_riley",
+    "facts": ["Built infrastructure services in Go and Rust.", "Operated PostgreSQL replication and backup systems."],
+    "name": "Riley Chen",
+    "outreach_policy": "allowed",
+    "skills": ["Go", "Rust", "PostgreSQL"],
+    "title": "Infrastructure engineer"
+  },
+  {
+    "candidate_id": "cand_alex",
+    "facts": ["Built workflow orchestration APIs with Django.", "Implemented Python workers and PostgreSQL-backed task state."],
+    "name": "Alex Patel",
+    "outreach_policy": "allowed",
+    "skills": ["Python", "PostgreSQL", "Django"],
+    "title": "Backend engineer"
+  }
+]

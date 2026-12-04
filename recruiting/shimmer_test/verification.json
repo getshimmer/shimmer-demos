@@ -1,0 +1,101 @@
+{
+  "environment": "production",
+  "run_id": "20f05dd0-f834-482b-9dfc-c2b2f4918d9a",
+  "run_url": "https://app.getshimmer.dev/test-suite-runs/20f05dd0-f834-482b-9dfc-c2b2f4918d9a",
+  "verdict": "success",
+  "source_sha256": "22bc51ea81eb04daba8369399d20be7d1bda8c890a40d8ee4a411e0e8bf5dec1",
+  "source_files": [
+    "recruiting/main.py",
+    "recruiting/test_main.py",
+    "recruiting/candidates.json",
+    "recruiting/shimmer_test/cases.json",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "model": "gpt-6-luna",
+  "sdk_version": "0.6.1",
+  "tool_bodies_replaced_with_raising_stubs": true,
+  "no_draft_side_effects": true,
+  "assertions_passed": 8,
+  "mocked_tool_calls": 9,
+  "cases": [
+    {
+      "name": "no-matches",
+      "id": "d4883075-bc7b-4663-adb5-883eacaaae28",
+      "assertions_passed": 3,
+      "minimum_confidence": 0.94,
+      "mocked_tool_calls": 2,
+      "mocks": [
+        {
+          "callId": "call_sgYAW95o2zRQDJG1hpK578RO",
+          "strategy": "golden_match",
+          "toolName": "search_candidates"
+        },
+        {
+          "callId": "call_p8i4cDpQi6vuw1wlOwnXc5ki",
+          "strategy": "golden_match",
+          "toolName": "search_candidates"
+        }
+      ],
+      "programs": 1,
+      "program_outputs": 1,
+      "function_calls": 2,
+      "programmatic_function_calls": 2
+    },
+    {
+      "name": "backend-briefs",
+      "id": "1541145a-3bd3-4e49-a91d-b27ccffab67e",
+      "assertions_passed": 5,
+      "minimum_confidence": 0.98,
+      "mocked_tool_calls": 7,
+      "mocks": [
+        {
+          "callId": "call_k2ZMdqk65YNXt0X12D5LfkNS",
+          "strategy": "golden_match",
+          "toolName": "search_candidates"
+        },
+        {
+          "callId": "call_fJOSTbiccpboG6IZdHdQ8Wny",
+          "strategy": "golden_match",
+          "toolName": "search_candidates"
+        },
+        {
+          "callId": "call_AB9zvzTP3IoXTBj7bAP3Izeb",
+          "strategy": "golden_match",
+          "toolName": "get_candidate_profile"
+        },
+        {
+          "callId": "call_Zhud8aHavF9ymOt9uE9BkTHW",
+          "strategy": "golden_match",
+          "toolName": "get_candidate_profile"
+        },
+        {
+          "callId": "call_KWNFMkfrhEMFmKc6SqQt3oRm",
+          "strategy": "golden_match",
+          "toolName": "get_candidate_profile"
+        },
+        {
+          "callId": "call_QBJFiny53PC2eMRr9wawXxRV",
+          "strategy": "golden_match",
+          "toolName": "save_outreach_brief"
+        },
+        {
+          "callId": "call_XxQJbhilsH5G2yPRWtDNVIXV",
+          "strategy": "golden_match",
+          "toolName": "save_outreach_brief"
+        }
+      ],
+      "programs": 1,
+      "program_outputs": 1,
+      "function_calls": 7,
+      "programmatic_function_calls": 5
+    }
+  ],
+  "native_programs_executed": 2,
+  "programmatic_read_calls": 7,
+  "program_results_and_caller_ids_verified": true,
+  "code_runtime": "OpenAI-hosted programmatic_tool_calling; only client-owned ATS tools are mocked",
+  "initial_inconclusive_run": "history/initial-replay.json",
+  "current_source_sha256": "36b45a13cd168a0a7865f5c753a7c5938110524c9588ca93e6b9b34c6fd4be3e",
+  "changes_after_run": "Project renamed to shimmer-demos; agent code and dependency versions unchanged."
+}

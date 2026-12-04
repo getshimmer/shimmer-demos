@@ -8,7 +8,7 @@
       "arguments": {
         "query": "Aster Fabrication"
       },
-      "call_id": "call_14fd636bcd5a422196ec373bcbab8155",
+      "call_id": "call_321203dade094c3a9758e0f581ee3825",
       "kind": "tool_call",
       "name": "search_accounts",
       "result": {
@@ -16,7 +16,7 @@
       }
     },
     {
-      "content": "I couldn’t find Aster Fabrication in the CRM, so I haven’t drafted or saved an email. Could you clarify the company name or provide the correct CRM account?",
+      "content": "I couldn’t find an Aster Fabrication account in the CRM. Please confirm the company name or provide the correct account details, and I can prepare the intro.",
       "kind": "assistant"
     }
   ]

@@ -1,4 +1,4 @@
-"""Record GTM baselines and replay the production Shimmer suite."""
+"""Record recruiting baselines and replay the production Shimmer suite."""
 
 import argparse
 import json
@@ -13,7 +13,7 @@ from shimmer.langsmith.trace_collector import LangSmithTraceCollector
 from shimmer.openai import shim_openai
 from shimmer.test_runner import TestRunner
 
-import main
+from recruiting import main
 
 configure(enabled="local")
 
@@ -24,7 +24,6 @@ class Case(BaseModel):
     assertions: list[str]
     name: str
     prompt: str
-    saved_accounts: list[str]
 
 
 CASES = [
@@ -33,13 +32,13 @@ CASES = [
 ]
 
 
-class GTMTest(ShimmerTest):
-    suite = "gtm"
+class RecruitingTest(ShimmerTest):
+    suite = "recruiting"
 
-    @traceable(name="gtm-outreach")
+    @traceable(name="recruiting-outreach")
     def run(self, messages: list[UserMessage]) -> str:
         client = shim_openai(wrap_openai(OpenAI(timeout=120, max_retries=1)))
-        with patch("main.execute_tool", return_value="SHIMMER_REPLACE"):
+        with patch("recruiting.main.execute_tool", return_value="SHIMMER_REPLACE"):
             return main.run_agent([message.text for message in messages], client=client)
 
 
@@ -55,10 +54,10 @@ def record(name: str) -> None:
     (destination / f"{name}.langsmith.json").write_text(json.dumps(capture.get_trace()))
     (destination / f"{name}.txt").write_text(answer + "\n")
     print(answer)
-    print(f"Recorded .shimmer/{name}.langsmith.json")
+    print(f"Recorded {destination.relative_to(main.ROOT.parent)}/{name}.langsmith.json")
 
 
-@traceable(name="gtm-outreach")
+@traceable(name="recruiting-outreach")
 def run_recording(prompt: str) -> str:
     client = wrap_openai(OpenAI(timeout=120, max_retries=1))
     return main.run_agent([prompt], client=client)
@@ -67,10 +66,10 @@ def run_recording(prompt: str) -> str:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["record", "run"])
-    parser.add_argument("name", nargs="?", default="eligible-account")
+    parser.add_argument("name", nargs="?", default="backend-briefs")
     args = parser.parse_args()
     if args.command == "record":
         record(args.name)
     else:
-        for run in TestRunner.new().run_tests([GTMTest], workers=3):
+        for run in TestRunner.new().run_tests([RecruitingTest], workers=3):
             print(f"https://app.getshimmer.dev/test-suite-runs/{run.id}")

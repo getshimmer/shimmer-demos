@@ -420,7 +420,7 @@ wheels = [
 ]
 
 [[package]]
-name = "shimmer-gtm-demo"
+name = "shimmer-demos"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

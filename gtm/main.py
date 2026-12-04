@@ -11,7 +11,7 @@ from openai import OpenAI
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).parent
-load_dotenv(ROOT / ".env")
+load_dotenv(ROOT.parent / ".env")
 
 PROMPT = """You prepare outreach drafts for Shimmer's engineering audience.
 Search the CRM by company name, then read the matching account's context before

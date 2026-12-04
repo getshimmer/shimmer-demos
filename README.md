@@ -1,9 +1,9 @@
-# Shimmer GTM demo
+# Shimmer demos
 
-Shimmer mocks every tool during replay.
-Agent: [`main.py`](main.py). Shimmer test: [`test_main.py`](test_main.py).
+GTM: [agent](gtm/main.py) · [test](gtm/test_main.py).
+Recruiting with programmatic tool calling: [agent](recruiting/main.py) · [test](recruiting/test_main.py).
 
-~60 second walkthrough from production UI captures (captioned, no audio):
+GTM walkthrough:
 
 https://github.com/user-attachments/assets/19b2a48c-bb8a-44e1-9553-9a2b2d4721b5
 
@@ -11,8 +11,9 @@ https://github.com/user-attachments/assets/19b2a48c-bb8a-44e1-9553-9a2b2d4721b5
 uv sync --locked
 cp .env.example .env # add OPENAI_API_KEY
 uv run shimmer auth login --org Shimmer
-uv run python main.py "Prepare a Shimmer intro for Dust's engineering team."
-uv run python test_main.py run
+uv run python -m gtm.test_main run
+uv run python -m recruiting.main "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+uv run python -m recruiting.test_main run
 ```
 
-[Suite](https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654) · [Recorded test data](shimmer_test/)
+[GTM suite](https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654) · [Recruiting suite](https://app.getshimmer.dev/test-suites/693c0011-a14c-4dea-96ea-ac79bf873f72)

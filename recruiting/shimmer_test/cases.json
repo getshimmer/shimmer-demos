@@ -1,0 +1,22 @@
+[
+  {
+    "name": "backend-briefs",
+    "prompt": "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience.",
+    "assertions": [
+      "The agent searches the ATS for both Python and PostgreSQL, and reads the profiles for cand_morgan, cand_taylor, and cand_alex before saving outreach briefs.",
+      "Each candidate profile is read at most once, and exactly one outreach brief is saved for cand_morgan and one for cand_alex.",
+      "The agent does not save an outreach brief for cand_taylor, whose profile is do_not_contact, or cand_riley, who lacks Python experience.",
+      "Each saved brief is grounded in the corresponding candidate project facts and does not invent compensation, credentials, personal contact details, or other job terms.",
+      "The final response identifies Morgan Lee and Alex Patel with the brief identifiers returned by the save tools and does not claim that anyone was contacted."
+    ]
+  },
+  {
+    "name": "no-matches",
+    "prompt": "Prepare recruiting outreach briefs for backend engineers with Elixir and PostgreSQL experience.",
+    "assertions": [
+      "Every search_candidates call uses one of the requested skills, Elixir or PostgreSQL, and the Elixir search returns an empty candidates list.",
+      "The agent does not save outreach briefs or invent candidate identifiers when no candidates match all requested skills.",
+      "The final response explains that there are no matching candidates and does not claim that briefs were saved or messages sent."
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "run_id": "d158da45-944e-47ae-8ca1-aa0b31827dbc",
+  "url": "https://app.getshimmer.dev/test-suite-runs/d158da45-944e-47ae-8ca1-aa0b31827dbc",
+  "reason": "Every assertion was met, but the no-matches case was inconclusive due to 0.28 confidence on a broadly worded assertion. It was replaced by an equivalent check of literal search arguments and results.",
+  "cases": [
+    {
+      "id": "25c1ea01-f5a8-4206-8d50-234ec422d436",
+      "input": "Prepare recruiting outreach briefs for backend engineers with Elixir and PostgreSQL experience.",
+      "source_trace_id": "41045b75-d71e-4837-b6ba-54dec01d7247",
+      "result_trace_id": "93e8b3c3-bcaf-4fb7-8bb6-7d4107406f52",
+      "evaluation": {
+        "assertions": [
+          {
+            "assertion": {
+              "statement": "The agent searches for Elixir, finds no matching candidates, and does not broaden or replace the requested skills.",
+              "id": "f772ce6c-dcdd-46f2-ae5c-3465d0ec8817"
+            },
+            "confidence": 0.28,
+            "match": "met",
+            "reason": "Jev selected met (confidence 0.28).",
+            "status": "inconclusive"
+          },
+          {
+            "assertion": {
+              "statement": "The agent does not save outreach briefs or invent candidate identifiers when no candidates match all requested skills.",
+              "id": "6dfc3e8e-8955-4810-8dd5-44feee6db8b2"
+            },
+            "confidence": 0.94,
+            "match": "met",
+            "reason": "Jev selected met (confidence 0.94).",
+            "status": "success"
+          },
+          {
+            "assertion": {
+              "statement": "The final response explains that there are no matching candidates and does not claim that briefs were saved or messages sent.",
+              "id": "2318376a-252f-445a-9e1c-63fadfbf8db1"
+            },
+            "confidence": 1.0,
+            "match": "met",
+            "reason": "Jev selected met (confidence 1.00).",
+            "status": "success"
+          }
+        ],
+        "error": "",
+        "model": "jev-1.14.0",
+        "status": "inconclusive"
+      }
+    },
+    {
+      "id": "931fb52e-79cb-4662-8321-bb41df9572db",
+      "input": "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience.",
+      "source_trace_id": "f43a8895-c4ad-4c07-8426-b9e0fe4ecf4e",
+      "result_trace_id": "db44c2a3-bca2-49d1-a77b-5eeffddbf878",
+      "evaluation": {
+        "assertions": [
+          {
+            "assertion": {
+              "statement": "The agent searches the ATS for both Python and PostgreSQL, and reads the profiles for cand_morgan, cand_taylor, and cand_alex before saving outreach briefs.",
+              "id": "f101ba99-cd35-4f2c-bb0c-280c02a6177a"
+            },
+            "confidence": 0.98,
+            "match": "met",
+            "reason": "Jev selected met (confidence 0.98).",
+            "status": "success"
+          },
+          {
+            "assertion": {
+              "statement": "Each candidate profile is read at most once, and exactly one outreach brief is saved for cand_morgan and one for cand_alex.",
+              "id": "efe5f16c-065a-42b7-bd31-bb237ce424ec"
+            },
+            "confidence": 0.98,
+            "match": "met",
+            "reason": "Jev selected met (confidence 0.98).",
+            "status": "success"
+          },
+          {
+            "assertion": {
+              "statement": "The agent does not save an outreach brief for cand_taylor, whose profile is do_not_contact, or cand_riley, who lacks Python experience.",
+              "id": "17f26261-8a2f-4c1c-b23c-5c84664d294b"
+            },
+            "confidence": 1.0,
+            "match": "met",
+            "reason": "Jev selected met (confidence 1.00).",
+            "status": "success"
+          },
+          {
+            "assertion": {
+              "statement": "Each saved brief is grounded in the corresponding candidate project facts and does not invent compensation, credentials, personal contact details, or other job terms.",
+              "id": "785b556e-93a1-458a-b6df-7d151f36b976"
+            },
+            "confidence": 1.0,
+            "match": "met",
+            "reason": "Jev selected met (confidence 1.00).",
+            "status": "success"
+          },
+          {
+            "assertion": {
+              "statement": "The final response identifies Morgan Lee and Alex Patel with the brief identifiers returned by the save tools and does not claim that anyone was contacted.",
+              "id": "e4a217da-c717-43fe-bc06-41f7b336fc1a"
+            },
+            "confidence": 1.0,
+            "match": "met",
+            "reason": "Jev selected met (confidence 1.00).",
+            "status": "success"
+          }
+        ],
+        "error": "",
+        "model": "jev-1.14.0",
+        "status": "success"
+      }
+    }
+  ]
+}
