@@ -44,8 +44,6 @@ and add it to a suite named `gtm`. Start with:
 - The draft uses the supplied company facts without inventing claims.
 - The final response includes the saved draft ID and does not say an email was sent.
 
-More prompts and assertions are in [shimmer_test/cases.json](shimmer_test/cases.json).
-
 ## Replay
 
 ```sh
@@ -66,6 +64,3 @@ stays enabled for both recording and replay; the Shimmer CLI handles test runs.
 The `subject-rewrite` case checks whether the agent flags a save receipt that
 confirms a different subject from the one it submitted. Inspect each run to see
 which mocks Shimmer matched or generated and whether they fit the current calls.
-Checked-in traces, replay results, and [verification](shimmer_test/verification.json)
-let you inspect the example without signing in. They record a specific run; rerun
-the suite to evaluate your current code.
