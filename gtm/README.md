@@ -34,7 +34,7 @@ This runs the real model and CRM tools, uploads the trace to LangSmith, and prin
 the LangSmith link and a JSON export of that same trace. Import the printed file:
 
 ```sh
-uv run shimmer traces create gtm/.shimmer/<RUN_ID>.langsmith.json --source langsmith
+uv run shimmer traces create --source langsmith gtm/.shimmer/<RUN_ID>.langsmith.json
 ```
 
 Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,

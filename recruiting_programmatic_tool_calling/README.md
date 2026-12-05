@@ -37,7 +37,7 @@ This runs the real ATS tools and records in LangSmith. Import the printed JSON
 export into Shimmer:
 
 ```sh
-uv run shimmer traces create recruiting_programmatic_tool_calling/.shimmer/<RUN_ID>.langsmith.json --source langsmith
+uv run shimmer traces create --source langsmith recruiting_programmatic_tool_calling/.shimmer/<RUN_ID>.langsmith.json
 ```
 
 Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,
