@@ -1,4 +1,4 @@
-# GTM outreach
+# GTM outreach example
 
 A small agent searches a CRM, reads account facts and outreach rules, then saves
 an email draft. Browserbase allows outreach; Dust is marked do not contact.
