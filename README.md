@@ -1,20 +1,17 @@
 # Shimmer demos
 
-GTM: [walkthrough](gtm/README.md) · [agent](gtm/main.py) · [test](gtm/test_main.py).
-Recruiting programmatic tool calling: [walkthrough](recruiting_programmatic_tool_calling/README.md) · [agent](recruiting_programmatic_tool_calling/main.py) · [test](recruiting_programmatic_tool_calling/test_main.py).
-Recruiting code mode: [walkthrough](recruiting_code_mode/README.md) · [agent](recruiting_code_mode/main.py) · [test](recruiting_code_mode/test_main.py).
+Three runnable examples of turning a LangSmith agent trace into a regression test with Shimmer. In each replay, the model runs again, Shimmer simulates tool results, and assertions check the agent’s behavior.
 
-GTM walkthrough:
+## Pick a demo
+
+| Demo | What it shows | Explore |
+| --- | --- | --- |
+| **GTM outreach** | The agent calls CRM tools directly to look up an account and save an outreach draft. Replay mocks the CRM reads and draft save so you can test how the agent handles a save receipt with an unexpected subject. | [Walkthrough](gtm/README.md) · [Agent](gtm/main.py) · [Test](gtm/test_main.py) · [Suite](https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654) |
+| **Recruiting with programmatic tool calling** | The agent writes JavaScript to search the recruiting system in parallel and filter candidates, then calls a tool directly to save drafts. The JavaScript still runs during replay, with Shimmer supplying the recruiting tool results. | [Walkthrough](recruiting_programmatic_tool_calling/README.md) · [Agent](recruiting_programmatic_tool_calling/main.py) · [Test](recruiting_programmatic_tool_calling/test_main.py) · [Suite](https://app.getshimmer.dev/test-suites/b0ecd258-cea6-4ae5-b79b-e8d55c88f093) |
+| **Recruiting with code mode** | The agent works with candidate data by writing Python for a Docker sandbox. Shimmer simulates the Python tool’s entire response during replay, so you can test a shortlist and follow-up drafts without starting Docker. | [Walkthrough](recruiting_code_mode/README.md) · [Agent](recruiting_code_mode/main.py) · [Test](recruiting_code_mode/test_main.py) · [Suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2) |
+
+The shared suites require access to the Shimmer org.
+
+## Watch the GTM walkthrough
 
 https://github.com/user-attachments/assets/636896da-af3a-4e89-be72-13dccd7345b2
-
-```sh
-uv sync --locked
-cp .env.example .env # add OpenAI and LangSmith keys
-uv run shimmer auth login
-uv run shimmer suites run gtm --path gtm.test_main --workers 1
-uv run python -m recruiting_programmatic_tool_calling.main "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
-uv run shimmer suites run recruiting-programmatic-tool-calling --path recruiting_programmatic_tool_calling.test_main --workers 1
-```
-
-[GTM suite](https://app.getshimmer.dev/test-suites/94201cd0-39b6-4e1d-acde-96a3a0d1f654) · [Recruiting PTC suite](https://app.getshimmer.dev/test-suites/b0ecd258-cea6-4ae5-b79b-e8d55c88f093) · [Recruiting code-mode suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2)
