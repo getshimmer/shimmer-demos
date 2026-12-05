@@ -37,15 +37,14 @@ This runs the real ATS tools and records in LangSmith. Import the printed JSON
 export into Shimmer:
 
 ```sh
-uv run shimmer traces create recruiting_programmatic_tool_calling/.shimmer/<RUN_ID>.langsmith.json --source langsmith
+uv run shimmer traces create --source langsmith recruiting_programmatic_tool_calling/.shimmer/<RUN_ID>.langsmith.json
 ```
 
 Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,
 and add it to a suite named `recruiting-programmatic-tool-calling`. Check that
 Morgan and Alex get grounded drafts, Taylor is skipped because of do-not-contact,
 and Riley is skipped because Python is missing. The second case requests Elixir
-and PostgreSQL and should save nothing. Both prompts and assertions are in
-[shimmer_test/cases.json](shimmer_test/cases.json).
+and PostgreSQL and should save nothing.
 
 ## Replay
 
@@ -60,6 +59,4 @@ inside OpenAI; searches, profile reads, and saves all receive Shimmer mocks.
 Replay never runs a real ATS tool or writes a brief.
 
 The [shared suite](https://app.getshimmer.dev/test-suites/b0ecd258-cea6-4ae5-b79b-e8d55c88f093)
-requires access to the Shimmer org. Checked-in baselines, replays, generated
-JavaScript, and a compact [results summary](shimmer_test/verification.json) let
-you inspect the example without signing in.
+requires access to the Shimmer org.
