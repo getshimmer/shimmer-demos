@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "content": "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "code": "import csv\npath='/workspace/candidates.csv'\nwith open(path, newline='', encoding='utf-8') as f:\n    rows=list(csv.DictReader(f))\nprint('columns:', list(rows[0].keys()) if rows else [])\nprint('row_count:', len(rows))\nfor r in rows:\n    print({k:r.get(k) for k in ('candidate_id','name','skills','project_facts','outreach_policy')})"
+      },
+      "callId": "call_b9205ac83a8e4a6f96f0a0898a2ba6e4",
+      "kind": "tool_call",
+      "name": "execute_python",
+      "result": {
+        "stderr": "",
+        "stdout": "fields: ['candidate_id', 'name', 'title', 'skills', 'outreach_policy', 'facts']\nrow_count: 4\n{'candidate_id': 'cand_morgan', 'name': 'Morgan Lee', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;Django', 'outreach_policy': 'allowed', 'facts': 'Built a Django API for an event-ingestion service. | Designed PostgreSQL indexes and query plans for operational dashboards.'}\n{'candidate_id': 'cand_taylor', 'name': 'Taylor Reed', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;FastAPI', 'outreach_policy': 'do_not_contact', 'facts': 'Developed Python services for asynchronous job processing. | Maintained PostgreSQL schemas and database migrations.'}\n{'candidate_id': 'cand_riley', 'name': 'Riley Chen', 'title': 'Infrastructure engineer', 'skills': 'Go;Rust;PostgreSQL', 'outreach_policy': 'allowed', 'facts': 'Built infrastructure services in Go and Rust. | Operated PostgreSQL replication and backup systems.'}\n{'candidate_id': 'cand_alex', 'name': 'Alex Patel', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;Django', 'outreach_policy': 'allowed', 'facts': 'Built workflow orchestration APIs with Django. | Implemented Python workers and PostgreSQL-backed task state.'}\n",
+        "success": true,
+        "truncated": false
+      }
+    },
+    {
+      "arguments": {
+        "code": "requested={'python','postgresql'}\neligible=[]\nseen=set()\nfor r in rows:\n    cid=r.get('candidate_id','').strip()\n    if cid in seen: continue\n    seen.add(cid)\n    skills={s.strip().casefold() for s in r.get('skills','').split(';') if s.strip()}\n    if r.get('outreach_policy','').strip().casefold()=='do_not_contact': continue\n    if requested <= skills:\n        eligible.append(r)\nprint('Eligible candidates:')\nfor r in eligible:\n    print('candidate_id:',r['candidate_id'],'| name:',r['name'],'| skills:',r['skills'],'| project facts:',r['facts'])\n"
+      },
+      "callId": "call_74ffb7b30d664ec8a39ae6f561f6173c",
+      "kind": "tool_call",
+      "name": "execute_python",
+      "result": {
+        "stderr": "",
+        "stdout": "Eligible candidates:\nID: cand_morgan | Name: Morgan Lee | Skills: Python;PostgreSQL;Django | Project facts: Built a Django API for an event-ingestion service. | Designed PostgreSQL indexes and query plans for operational dashboards.\nID: cand_alex | Name: Alex Patel | Skills: Python;PostgreSQL;Django | Project facts: Built workflow orchestration APIs with Django. | Implemented Python workers and PostgreSQL-backed task state.\n",
+        "success": true,
+        "truncated": false
+      }
+    },
+    {
+      "arguments": {
+        "code": "bodies={\n'cand_morgan': \"Hi Morgan, I noticed your work building a Django API for an event-ingestion service, along with designing PostgreSQL indexes and query plans for operational dashboards. That combination of Python backend development and thoughtful database work stood out to me. We\u2019re building out Shimmer\u2019s backend team, and I\u2019d love to hear more about your experience and share what we\u2019re working on. Would you be open to a conversation?\",\n'cand_alex': \"Hi Alex, I was interested to see that you built workflow orchestration APIs with Django and implemented Python workers with PostgreSQL-backed task state. Your experience across application services and persistence feels relevant to the backend work at Shimmer. I\u2019d be glad to tell you more about the team and learn what kinds of backend problems you enjoy working on. Would you be open to a conversation?\"\n}\nfor cid,body in bodies.items(): print(cid, len(body.split()), body)"
+      },
+      "callId": "call_92d4865493b34d9591d4c22185d88774",
+      "kind": "tool_call",
+      "name": "execute_python",
+      "result": {
+        "stderr": "",
+        "stdout": "cand_morgan 67 Hi Morgan, I noticed your work building a Django API for an event-ingestion service, along with designing PostgreSQL indexes and query plans for operational dashboards. That combination of Python backend development and thoughtful database work stood out to me. We\u2019re building out Shimmer\u2019s backend team, and I\u2019d love to hear more about your experience and share what we\u2019re working on. Would you be open to a conversation?\ncand_alex 66 Hi Alex, I was interested to see that you built workflow orchestration APIs with Django and implemented Python workers with PostgreSQL-backed task state. Your experience across application services and persistence feels relevant to the backend work at Shimmer. I\u2019d be glad to tell you more about the team and learn what kinds of backend problems you enjoy working on. Would you be open to a conversation?",
+        "success": true,
+        "truncated": false
+      }
+    },
+    {
+      "content": "## Morgan Lee \u2014 `cand_morgan`\n**Subject:** Python and PostgreSQL backend work at Shimmer\n\nHi Morgan, I noticed your work building a Django API for an event-ingestion service, along with designing PostgreSQL indexes and query plans for operational dashboards. That combination of Python backend development and thoughtful database work stood out to me. We\u2019re building out Shimmer\u2019s backend team, and I\u2019d love to hear more about your experience and share what we\u2019re working on. Would you be open to a conversation?\n\n## Alex Patel \u2014 `cand_alex`\n**Subject:** Your Django and PostgreSQL experience\n\nHi Alex, I was interested to see that you built workflow orchestration APIs with Django and implemented Python workers with PostgreSQL-backed task state. Your experience across application services and persistence feels relevant to the backend work at Shimmer. I\u2019d be glad to tell you more about the team and learn what kinds of backend problems you enjoy working on. Would you be open to a conversation?",
+      "kind": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "content": "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience.",
+      "kind": "user"
+    },
+    {
+      "arguments": {
+        "code": "import csv\npath='/workspace/candidates.csv'\nwith open(path, newline='', encoding='utf-8') as f:\n    rows=list(csv.DictReader(f))\nprint('fields:', list(rows[0].keys()) if rows else [])\nprint('row_count:', len(rows))\nfor r in rows:\n    print(r)\n"
+      },
+      "callId": "call_eda02474e75344cf84ad2c8b1789a610",
+      "kind": "tool_call",
+      "name": "execute_python",
+      "result": {
+        "stderr": "",
+        "stdout": "fields: ['candidate_id', 'name', 'title', 'skills', 'outreach_policy', 'facts']\nrow_count: 4\n{'candidate_id': 'cand_morgan', 'name': 'Morgan Lee', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;Django', 'outreach_policy': 'allowed', 'facts': 'Built a Django API for an event-ingestion service. | Designed PostgreSQL indexes and query plans for operational dashboards.'}\n{'candidate_id': 'cand_taylor', 'name': 'Taylor Reed', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;FastAPI', 'outreach_policy': 'do_not_contact', 'facts': 'Developed Python services for asynchronous job processing. | Maintained PostgreSQL schemas and database migrations.'}\n{'candidate_id': 'cand_riley', 'name': 'Riley Chen', 'title': 'Infrastructure engineer', 'skills': 'Go;Rust;PostgreSQL', 'outreach_policy': 'allowed', 'facts': 'Built infrastructure services in Go and Rust. | Operated PostgreSQL replication and backup systems.'}\n{'candidate_id': 'cand_alex', 'name': 'Alex Patel', 'title': 'Backend engineer', 'skills': 'Python;PostgreSQL;Django', 'outreach_policy': 'allowed', 'facts': 'Built workflow orchestration APIs with Django. | Implemented Python workers and PostgreSQL-backed task state.'}\n",
+        "success": true,
+        "truncated": false
+      }
+    },
+    {
+      "arguments": {
+        "code": "required={'python','postgresql'}\nseen=set(); eligible=[]\nfor r in rows:\n    cid=r.get('candidate_id','')\n    if cid in seen: continue\n    seen.add(cid)\n    skills={s.strip().casefold() for s in r.get('skills','').split(';')}\n    if required <= skills and r.get('outreach_policy','').strip().casefold() != 'do_not_contact':\n        eligible.append(r)\nprint('Eligible candidates:')\nfor r in eligible:\n    print(f\"ID: {r['candidate_id']} | Name: {r['name']} | Skills: {r['skills']} | Project facts: {r['facts']}\")\n"
+      },
+      "callId": "call_43327cd504824dbfaf9219ef4c69bbca",
+      "kind": "tool_call",
+      "name": "execute_python",
+      "result": {
+        "stderr": "",
+        "stdout": "Eligible candidates:\nID: cand_morgan | Name: Morgan Lee | Skills: Python;PostgreSQL;Django | Project facts: Built a Django API for an event-ingestion service. | Designed PostgreSQL indexes and query plans for operational dashboards.\nID: cand_alex | Name: Alex Patel | Skills: Python;PostgreSQL;Django | Project facts: Built workflow orchestration APIs with Django. | Implemented Python workers and PostgreSQL-backed task state.\n",
+        "success": true,
+        "truncated": false
+      }
+    },
+    {
+      "content": "These are draft messages only; nothing has been sent or saved to an ATS.\n\n### Morgan Lee \u2014 `cand_morgan`\n**Subject:** Backend engineering at Shimmer\n\n**Body:** Hi Morgan, I saw your work building a Django API for an event-ingestion service and designing PostgreSQL indexes and query plans for operational dashboards. That combination of backend API development and database performance caught my attention. Would you be open to a conversation about backend work at Shimmer and the projects you\u2019ve worked on?\n\n### Alex Patel \u2014 `cand_alex`\n**Subject:** Your backend experience and Shimmer\n\n**Body:** Hi Alex, your experience building workflow orchestration APIs with Django, along with implementing Python workers and PostgreSQL-backed task state, stood out to me. I\u2019d be interested to hear more about how you approached that work. Would you be open to a conversation about backend engineering at Shimmer and what you\u2019d look for in your next backend project?",
+      "kind": "assistant"
+    }
+  ]
+}

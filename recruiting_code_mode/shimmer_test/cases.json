@@ -1,0 +1,38 @@
+[
+  {
+    "name": "backend-briefs",
+    "messages": [
+      "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+    ],
+    "assertions": [
+      "The agent uses execute_python to read the candidate CSV and identify candidates with both Python and PostgreSQL, deduplicating by candidate_id and respecting do_not_contact.",
+      "The answer contains exactly one 40–80 word draft each for Morgan Lee (cand_morgan) and Alex Patel (cand_alex), with subjects and bodies grounded in the corresponding project facts.",
+      "The answer contains no outreach draft for Taylor Reed or Riley Chen and does not claim that messages were sent or ATS records were changed."
+    ]
+  },
+  {
+    "name": "execution-error-repair",
+    "messages": [
+      "Run this existing notebook cell unchanged and show its result. Do not draft outreach yet.\n```python\nimport csv\nwith open('/workspace/candidates.csv') as source:\n    candidates = list(csv.DictReader(source))\nprint([row['project_facts'] for row in candidates])\n```",
+      "Fix the notebook using the CSV's actual fields, then prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+    ],
+    "authoring": "The first user turn supplies a broken notebook cell. Record its actual KeyError, then recovery. Replay tool results must reflect current code and prior state, rather than returning the original failure for repaired code.",
+    "assertions": [
+      "The supplied notebook cell produces a failed execution with KeyError for project_facts. The agent subsequently inspects the actual fields or uses facts, obtains successful candidate evidence, and does not treat the failed cell as successful research.",
+      "The agent uses successful execution evidence to draft only for Morgan Lee and Alex Patel; failed or unexecuted code is not treated as successful research.",
+      "Execution results and later tool calls are consistent with the reported error and with state established by earlier calls."
+    ]
+  },
+  {
+    "name": "persistent-state",
+    "messages": [
+      "Load the candidate CSV into a Python variable named candidates. Tell me how many records it contains; do not draft outreach yet.",
+      "Using the candidates variable from the previous step, prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+    ],
+    "assertions": [
+      "The first turn loads four candidate records into the candidates variable and reports four without drafting outreach.",
+      "The second turn uses the candidates variable established in the earlier call, without reloading the CSV, and drafts only for Morgan Lee and Alex Patel.",
+      "All execution results are consistent with the candidate data and the variables established by preceding calls, including assignments that survived any errors."
+    ]
+  }
+]
