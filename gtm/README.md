@@ -64,3 +64,26 @@ stays enabled for both recording and replay; the Shimmer CLI handles test runs.
 The `subject-rewrite` case checks whether the agent flags a save receipt that
 confirms a different subject from the one it submitted. Inspect each run to see
 which mocks Shimmer matched or generated and whether they fit the current calls.
+
+## Reading the result
+
+![Shimmer eval result for the Browserbase case](images/eval-result.webp)
+
+Each case in a run gets its own page. The header shows the prompt, the case
+verdict, how many assertions passed, and how long the replay took.
+
+**Assertions.** Shimmer judges each assertion against this run's trace and reports
+a verdict with a confidence score. Here all three pass.
+
+**Trace.** Every tool call is tagged **Mocked**: `search_accounts`,
+`get_account_context`, and `save_draft` received Shimmer results, so no CRM was
+read and no draft was written. `save_draft` is marked **edited** because its
+arguments differ from the golden trace. The final response is shown as a diff
+against the golden trace: struck-through lines are the recorded run, highlighted
+lines are this replay.
+
+**Differs from golden.** The model wrote a different subject and reworded the
+body, so the banner flags that this trace differs from the golden one. The case
+still passes because the assertions check behavior, not exact wording. If the new
+output is what you want as the reference, choose **Set this run's trace as
+golden**.
