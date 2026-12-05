@@ -6,9 +6,20 @@
     },
     {
       "arguments": {
+        "skill": "Elixir"
+      },
+      "callId": "call_7657UXDUXCNY6v39rbBEDhAu",
+      "kind": "tool_call",
+      "name": "search_candidates",
+      "result": {
+        "candidates": []
+      }
+    },
+    {
+      "arguments": {
         "skill": "PostgreSQL"
       },
-      "call_id": "call_sgYAW95o2zRQDJG1hpK578RO",
+      "callId": "call_79TzV4b8baozDDpIqaKuHevx",
       "kind": "tool_call",
       "name": "search_candidates",
       "result": {
@@ -33,18 +44,7 @@
       }
     },
     {
-      "arguments": {
-        "skill": "Elixir"
-      },
-      "call_id": "call_p8i4cDpQi6vuw1wlOwnXc5ki",
-      "kind": "tool_call",
-      "name": "search_candidates",
-      "result": {
-        "candidates": []
-      }
-    },
-    {
-      "content": "No eligible matches: the Elixir search returned no candidates, so no profiles met both skill requirements. No outreach briefs were saved.",
+      "content": "No eligible candidates matched both Elixir and PostgreSQL requirements and outreach policy, so no briefs were saved.",
       "kind": "assistant"
     }
   ]

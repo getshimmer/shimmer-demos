@@ -1,10 +1,18 @@
-name: GTM evals
+name: Demo evals
+run-name: ${{ github.event_name == 'pull_request_target' && format('{0} · PR {1}', github.event.label.name, github.event.pull_request.number) || format('{0} · PR {1}', inputs.suite, inputs.pr) }}
 
 on:
   pull_request_target:
     types: [labeled]
   workflow_dispatch:
     inputs:
+      suite:
+        description: Approved demo suite
+        required: true
+        type: choice
+        options:
+          - gtm
+          - recruiting-programmatic-tool-calling
       request_run_id:
         description: Workflow run that received the approved PR label
         required: true
@@ -27,7 +35,7 @@ jobs:
       github.repository == 'getshimmer/shimmer-demos' &&
       github.actor_id == '364936284' &&
       github.triggering_actor == 'shimmer-eng' &&
-      github.event.label.name == 'run-gtm-evals' &&
+      contains(fromJSON('["run-gtm-evals","run-recruiting-evals"]'), github.event.label.name) &&
       github.event.pull_request.state == 'open' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
@@ -41,9 +49,11 @@ jobs:
           script: |
             await github.rest.actions.createWorkflowDispatch({
               ...context.repo,
-              workflow_id: 'gtm-evals.yml',
+              workflow_id: 'evals.yml',
               ref: context.payload.repository.default_branch,
               inputs: {
+                suite: context.payload.label.name === 'run-gtm-evals'
+                  ? 'gtm' : 'recruiting-programmatic-tool-calling',
                 request_run_id: String(context.runId),
                 pr: String(context.payload.pull_request.number),
                 sha: context.payload.pull_request.head.sha,
@@ -65,17 +75,29 @@ jobs:
       id-token: write
       pull-requests: read
     concurrency:
-      group: gtm-evals-pr-${{ inputs.pr }}
+      group: demo-evals-${{ inputs.suite }}-pr-${{ inputs.pr }}
       cancel-in-progress: false
     steps:
       - name: Verify label approval
+        id: approval
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
+          SUITE_NAME: ${{ inputs.suite }}
           REQUEST_RUN_ID: ${{ inputs.request_run_id }}
           PR_NUMBER: ${{ inputs.pr }}
           PR_SHA: ${{ inputs.sha }}
         with:
           script: |
+            const suites = {
+              gtm: {label: 'run-gtm-evals', module: 'gtm.test_main'},
+              'recruiting-programmatic-tool-calling': {
+                label: 'run-recruiting-evals',
+                module: 'recruiting_programmatic_tool_calling.test_main',
+              },
+            };
+            const suiteName = process.env.SUITE_NAME;
+            if (!Object.hasOwn(suites, suiteName)) throw new Error('Unknown suite');
+            const suite = suites[suiteName];
             const requestId = Number(process.env.REQUEST_RUN_ID);
             const prNumber = Number(process.env.PR_NUMBER);
             const sha = process.env.PR_SHA;
@@ -88,7 +110,8 @@ jobs:
               ...context.repo, run_id: requestId,
             });
             if (request.event !== 'pull_request_target' ||
-                request.path.split('@')[0] !== '.github/workflows/gtm-evals.yml' ||
+                request.path.split('@')[0] !== '.github/workflows/evals.yml' ||
+                request.display_title !== `${suite.label} · PR ${prNumber}` ||
                 request.actor.id !== 364936284 ||
                 request.triggering_actor.id !== 364936284 ||
                 !request.pull_requests.some(pr => pr.number === prNumber && pr.head.sha === sha)) {
@@ -101,6 +124,8 @@ jobs:
                 pr.head.repo.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
               throw new Error('PR changed or is from a fork; reapply the label to an approved commit');
             }
+            core.setOutput('module', suite.module);
+            core.setOutput('suite', suiteName);
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -114,11 +139,13 @@ jobs:
 
       - run: uv sync --locked
 
-      - name: Run GTM suite
+      - name: Run demo suite
         env:
+          SUITE_NAME: ${{ steps.approval.outputs.suite }}
+          TEST_MODULE: ${{ steps.approval.outputs.module }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
           LANGSMITH_TRACING: 'true'
           LANGSMITH_PROJECT: shimmer-demos
           LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
-        run: uv run shimmer suites run gtm --path gtm.test_main --workers 1
+        run: uv run shimmer suites run "$SUITE_NAME" --path "$TEST_MODULE" --workers 1
