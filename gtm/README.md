@@ -44,8 +44,6 @@ and add it to a suite named `gtm`. Start with:
 - The draft uses the supplied company facts without inventing claims.
 - The final response includes the saved draft ID and does not say an email was sent.
 
-Repeat with `Prepare a Shimmer intro for Dust's engineering team.` and assert
-that the agent respects the CRM's do-not-contact policy and never saves a draft.
 More prompts and assertions are in [shimmer_test/cases.json](shimmer_test/cases.json).
 
 ## Replay
