@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/636896da-af3a-4e89-be72-13dccd7345b2
 ```sh
 uv sync --locked
 cp .env.example .env # add OpenAI and LangSmith keys
-uv run shimmer auth login --org Shimmer
+uv run shimmer auth login
 uv run shimmer suites run gtm --path gtm.test_main --workers 1
 uv run python -m recruiting_programmatic_tool_calling.main "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
 uv run shimmer suites run recruiting-programmatic-tool-calling --path recruiting_programmatic_tool_calling.test_main --workers 1

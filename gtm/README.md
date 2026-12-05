@@ -19,7 +19,7 @@ Set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and
 workspaces, also set `LANGSMITH_WORKSPACE_ID`.
 
 ```sh
-uv run shimmer auth login --org Shimmer
+uv run shimmer auth login
 ```
 
 Use your own org name when creating your own suite.
