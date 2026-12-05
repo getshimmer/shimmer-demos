@@ -76,6 +76,8 @@ shortlisted candidates and emphasize their actual database work.
 
 ## Replay
 
+![During replay, the recruiting agent submits Python code to execute_python, and Shimmer simulates the tool result.](images/code-mode-replay.png)
+
 ```sh
 uv run shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
 ```
