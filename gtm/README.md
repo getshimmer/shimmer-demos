@@ -33,7 +33,8 @@ uv run python -m gtm.record "Prepare a Shimmer intro for Browserbase's engineeri
 ```
 
 This runs the real model and CRM tools, uploads the trace to LangSmith, and prints
-the LangSmith link and a JSON export of that same trace. Import the printed file:
+the LangSmith link and a JSON export of that same trace. It ends with the command
+that imports that export into Shimmer; copy and run it:
 
 ```sh
 uv run shimmer traces create --source langsmith gtm/.shimmer/<RUN_ID>.langsmith.json
@@ -89,3 +90,24 @@ body, so the banner flags that this trace differs from the golden one. The case
 still passes because the assertions check behavior, not exact wording. If the new
 output is what you want as the reference, choose **Set this run's trace as
 golden**.
+
+## Optional: switch models with parameterized runs
+
+Pass `--param` to run the same suite against a different model:
+
+```sh
+uv run shimmer suites run gtm --path gtm.test_main --workers 1 --param model=gpt-6.1-terra
+```
+
+[test_main.py](test_main.py) reads `model` from the run's params. Shimmer shows the params on
+the suite run, so you can tell the Terra run apart from earlier Luna runs and
+compare their verdicts case by case. The cases and mocks stay the same; only the
+model under test changes.
+
+![Two gtm suite runs, one tagged model=gpt-6.1-terra](images/suite-run-params.webp)
+
+To record a new baseline with another model, pass `--model` to the recorder:
+
+```sh
+uv run python -m gtm.record --model gpt-6.1-terra "Prepare a Shimmer intro for Browserbase's engineering team."
+```
