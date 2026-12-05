@@ -22,7 +22,7 @@ Set `OPENAI_API_KEY` and `LANGSMITH_API_KEY` in `.env`. Keep
 `LANGSMITH_TRACING=true` and `LANGSMITH_PROJECT=shimmer-demos`.
 
 ```sh
-uv run shimmer auth login --org Shimmer
+uv run shimmer auth login
 ```
 
 Use your own org name when creating your own suite.
