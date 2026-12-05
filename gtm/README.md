@@ -1,5 +1,7 @@
 # GTM outreach example
 
+![GTM agent calling its CRM tools, with Shimmer simulating the tool results](images/agent-tools.webp)
+
 A small agent searches a CRM, reads account facts and outreach rules, then saves
 an email draft. Browserbase allows outreach; Dust is marked do not contact.
 The CRM is local JSON and saving writes to `.local/drafts/`; no email is sent.
