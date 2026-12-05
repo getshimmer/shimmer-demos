@@ -31,10 +31,10 @@ it does not independently establish that the Python runs correctly.
 The [suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2)
 lives in the Shimmer org. [shimmer_test/cases.json](shimmer_test/cases.json) contains
 the prompts and assertions; adjacent trace and replay files preserve the runs.
-The [first replay](https://app.getshimmer.dev/test-suite-runs/be062e56-e995-4739-a4f8-ee4ed223084c)
-failed: eight assertions passed and one was inconclusive. An independent execution
-audit found incompatible matched results, including a stale error for corrected
-code. See [verification.json](shimmer_test/verification.json).
+The [latest replay](https://app.getshimmer.dev/test-suite-runs/a9a3fad7-2f95-4abd-80de-afac32093f6e)
+contains two cases: three assertions passed, one failed, and two were inconclusive.
+An independent execution audit found a matched result supplying project facts
+that the submitted code never read. See [verification.json](shimmer_test/verification.json).
 
 To record a new baseline:
 
@@ -49,11 +49,8 @@ Add the imported trace and assertions to a suite in your org, then replay:
 uv run shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
 ```
 
-For the repair case, record a genuine failed execution and its correction.
-Only return an error when the current code and environment justify it; corrected
-code must not inherit a failure from different baseline code. Check whether
-replay actually exercised recovery. For the state case, retain both user turns
-in one trace. Neither case should require the original program text.
+For the state case, retain both user turns in one trace. Replays should not
+require the original program text.
 
 A local smoke run queried `project_facts` with `row.get(...)`, received empty
 values, and then read the actual `facts` column before drafting. A contextual
