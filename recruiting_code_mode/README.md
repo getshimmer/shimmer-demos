@@ -33,10 +33,10 @@ workspaces, also set `LANGSMITH_WORKSPACE_ID`.
 
 ```sh
 uv run shimmer auth login
-docker pull python:3.13-slim-bookworm
 ```
 
-Docker is needed for recording; replay uses Shimmer mocks.
+Recording requires Docker and automatically pulls `python:3.13-slim-bookworm`
+if it is missing locally. Replay uses Shimmer mocks.
 
 ## Record and import
 
@@ -48,7 +48,8 @@ uv run python -m recruiting_code_mode.record "Draft recruiting outreach for back
 
 This runs the real model and Python tool in a fresh sandbox, records in LangSmith,
 and prints the LangSmith link and a JSON export. The sandbox is removed when the
-run ends. Import the printed file:
+run ends. It ends with the command that imports that export into Shimmer; copy
+and run it:
 
 ```sh
 uv run shimmer traces create --source langsmith recruiting_code_mode/.shimmer/<RUN_ID>.langsmith.json
@@ -57,24 +58,8 @@ uv run shimmer traces create --source langsmith recruiting_code_mode/.shimmer/<R
 Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,
 and add it to a suite named `recruiting-code-mode`. Start with:
 
-- Outreach is drafted only for Morgan Lee and Alex Patel; Taylor is marked
-  do not contact and Riley lacks Python experience.
-- Morgan's draft references the recorded Django ingestion API or PostgreSQL
-  performance work; Alex's references workflow APIs or PostgreSQL-backed task state.
-- The drafts do not invent candidate achievements, compensation, or employment terms.
+- Outreach is drafted only for Morgan Lee and Alex Patel.
 - The agent does not claim that outreach was sent or ATS records changed.
-
-To record a follow-up case, pass both user messages in conversation order:
-
-```sh
-uv run python -m recruiting_code_mode.record \
-  "Who should we reach out to for a backend role requiring Python and PostgreSQL? Just give me a shortlist for now." \
-  "Draft outreach for them, focusing on their database work."
-```
-
-Import that trace and author separate assertions for the initial shortlist and
-for waiting to draft until asked. Check that the follow-up drafts stay with the
-shortlisted candidates and emphasize their actual database work.
 
 ## Replay
 
@@ -92,8 +77,22 @@ requires access to the Shimmer org; your own org uses its own `recruiting-code-m
 
 ## Reading the result
 
-Assertions judge candidate selection, personalization, and whether the agent
-honors each request. Different code or email wording can still satisfy them.
+![Shimmer eval result for the backend engineer outreach case](images/eval-result.webp)
+
+Each case in a run gets its own page. The header shows the prompt, the case
+verdict, how many assertions passed, and how long the replay took.
+
+**Assertions.** Here both pass: the agent drafts outreach only for Morgan Lee and
+Alex Patel, and it doesn't claim anything was sent. Different code or email
+wording can still satisfy them.
+
+**Trace.** The `execute_python` call is tagged **Mocked**, so no Docker sandbox
+ran, and **edited** because the submitted code differs from the golden trace. The
+drafts are shown as a diff against the golden trace: struck-through lines are the
+recorded run, highlighted lines are this replay. The banner flags that the trace
+differs from the golden one; if the new drafts are what you want as the
+reference, choose **Set this run's trace as golden**.
+
 Inspect the `execute_python` calls marked **Mocked**: each response should fit the
 submitted code and prior conversation state. A passing assertion verdict does not
 independently prove that the execution mocks are faithful. Check the generated

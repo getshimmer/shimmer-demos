@@ -57,7 +57,7 @@ def python_sandbox() -> Iterator[Callable[..., ExecutionResult]]:
             "run",
             "--interactive",
             "--rm",
-            "--pull=never",
+            "--pull=missing",
             "--name",
             name,
             "--network=none",

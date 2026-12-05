@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import sys
 
 from langsmith import Client, trace
 from langsmith.utils import tracing_is_enabled
@@ -47,4 +48,8 @@ if __name__ == "__main__":
     destination.write_text(json.dumps({"runs": runs}, indent=2))
     print(answer)
     print(f"LangSmith: {run.get_url()}")
-    print(f"Export: {destination.relative_to(main.ROOT.parent)}")
+    export = destination.relative_to(main.ROOT.parent)
+    print(f"Export: {export}")
+    print("\n\nImport it into Shimmer with:\n")
+    command = f"uv run shimmer traces create --source langsmith {export}"
+    print(f"\033[1m{command}\033[0m" if sys.stdout.isatty() else command)
