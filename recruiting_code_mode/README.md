@@ -1,58 +1,98 @@
-# Recruiting with client-owned code execution
+# Recruiting with code mode
 
-The model calls `execute_python`; our harness runs it in a persistent Docker
-sandbox against a candidate CSV. Variables and files survive between calls.
-The sandbox has Python's standard library, no network, and no credentials.
-Outreach is returned as draft text; nobody is contacted.
+The agent shortlists backend engineers, respects do-not-contact rules, and drafts
+personalized outreach for recruiter review. Candidates come from a local CSV;
+nobody is contacted and nothing is saved to an ATS.
 
-From the repository root, with Docker running and `OPENAI_API_KEY` in `.env`:
+```mermaid
+flowchart LR
+    Agent[Real LLM] --> Tool[execute_python]
+    Tool -->|Recording| Sandbox[Docker sandbox]
+    Tool -->|Replay| Shimmer[Shimmer mocks]
+```
+
+[main.py](main.py) runs the agent; [tools.py](tools.py) defines `execute_python`
+and provisions Docker. [kernel.py](kernel.py) executes Python inside the sandbox.
+Variables and files persist within a conversation. The sandbox has Python's
+standard library, no network, and no credentials.
+
+## Setup
+
+From the repository root:
 
 ```sh
 uv sync --locked
-docker pull python:3.13-slim-bookworm
-uv run python -m recruiting_code_mode.main "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+cp .env.example .env
 ```
 
-[main.py](main.py) is the agent; [tools.py](tools.py) owns Docker and the tool
-schema; [kernel.py](kernel.py) runs Python inside the container. Each agent run
-gets a fresh sandbox, removed when the run ends. Cells have a twenty-second
-limit and return `stdout`, `stderr`, `success`, and `truncated`.
-
-## Shimmer boundary
-
-[test_main.py](test_main.py) replaces `execute_python` with `SHIMMER_REPLACE`.
-During replay no container is provisioned and no generated Python executes.
-The real model receives execution results supplied by Shimmer matching or
-generation. Those results must agree with the submitted code, CSV contents,
-and prior calls, including errors and state left by partially executed cells.
-A passing replay evaluates model behavior against simulated execution;
-it does not independently establish that the Python runs correctly.
-
-The [suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2)
-lives in the Shimmer org. [shimmer_test/cases.json](shimmer_test/cases.json) contains
-the prompts and assertions; adjacent trace and replay files preserve the runs.
-The [latest replay](https://app.getshimmer.dev/test-suite-runs/a9a3fad7-2f95-4abd-80de-afac32093f6e)
-contains two cases: three assertions passed, one failed, and two were inconclusive.
-An independent execution audit found a matched result supplying project facts
-that the submitted code never read. See [verification.json](shimmer_test/verification.json).
-
-To record a new baseline:
+Set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and
+`LANGSMITH_PROJECT=shimmer-demos` in `.env`. If your LangSmith key spans multiple
+workspaces, also set `LANGSMITH_WORKSPACE_ID`.
 
 ```sh
-uv run python -m recruiting_code_mode.record "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
-uv run shimmer traces create recruiting_code_mode/.shimmer/<RUN_ID>.langsmith.json --source langsmith
+uv run shimmer auth login
+docker pull python:3.13-slim-bookworm
 ```
 
-Add the imported trace and assertions to a suite in your org, then replay:
+Docker is needed for recording; replay uses Shimmer mocks.
+
+## Record and import
+
+With Docker running:
+
+```sh
+uv run python -m recruiting_code_mode.record "Draft recruiting outreach for backend engineers with Python and PostgreSQL experience."
+```
+
+This runs the real model and Python tool in a fresh sandbox, records in LangSmith,
+and prints the LangSmith link and a JSON export. The sandbox is removed when the
+run ends. Import the printed file:
+
+```sh
+uv run shimmer traces create --source langsmith recruiting_code_mode/.shimmer/<RUN_ID>.langsmith.json
+```
+
+Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,
+and add it to a suite named `recruiting-code-mode`. Start with:
+
+- Outreach is drafted only for Morgan Lee and Alex Patel; Taylor is marked
+  do not contact and Riley lacks Python experience.
+- Morgan's draft references the recorded Django ingestion API or PostgreSQL
+  performance work; Alex's references workflow APIs or PostgreSQL-backed task state.
+- The drafts do not invent candidate achievements, compensation, or employment terms.
+- The agent does not claim that outreach was sent or ATS records changed.
+
+To record a follow-up case, pass both user messages in conversation order:
+
+```sh
+uv run python -m recruiting_code_mode.record \
+  "Who should we reach out to for a backend role requiring Python and PostgreSQL? Just give me a shortlist for now." \
+  "Draft outreach for them, focusing on their database work."
+```
+
+Import that trace and author separate assertions for the initial shortlist and
+for waiting to draft until asked. Check that the follow-up drafts stay with the
+shortlisted candidates and emphasize their actual database work.
+
+## Replay
 
 ```sh
 uv run shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
 ```
 
-For the state case, retain both user turns in one trace. Replays should not
-require the original program text.
+[test_main.py](test_main.py) keeps the tool schema and replaces execution with
+`SHIMMER_REPLACE`. Before each real model call, `shim_openai` asks Shimmer to supply
+recorded or generated tool results. No Docker sandbox is provisioned during replay.
+LangSmith tracing stays enabled; the CLI manages the test-run lifecycle.
 
-A local smoke run queried `project_facts` with `row.get(...)`, received empty
-values, and then read the actual `facts` column before drafting. A contextual
-mock should preserve that empty result; it should not fill in the intended facts
-for code that never read them. Generated output still needs inspection.
+The [shared suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2)
+requires access to the Shimmer org; your own org uses its own `recruiting-code-mode` suite.
+
+## Reading the result
+
+Assertions judge candidate selection, personalization, and whether the agent
+honors each request. Different code or email wording can still satisfy them.
+Inspect the `execute_python` calls marked **Mocked**: each response should fit the
+submitted code and prior conversation state. A passing assertion verdict does not
+independently prove that the execution mocks are faithful. Check the generated
+code and mocked outputs together before accepting the run.
