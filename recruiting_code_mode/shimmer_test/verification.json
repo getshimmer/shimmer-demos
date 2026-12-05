@@ -1,0 +1,59 @@
+{
+  "suite_url": "https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2",
+  "run_url": "https://app.getshimmer.dev/test-suite-runs/be062e56-e995-4739-a4f8-ee4ed223084c",
+  "verdict": "failure",
+  "assertions_passed": 8,
+  "assertions_inconclusive": 1,
+  "mocked_tool_calls": 12,
+  "mock_strategies": {
+    "golden_match": 10,
+    "generative": 1,
+    "imported_match": 1
+  },
+  "real_sandbox_attempts_during_replay": 0,
+  "audit_method": "After replay finished, execute each case’s code in order in a separate fresh Docker session against the same CSV. No Docker execution occurs inside the mocked eval.",
+  "exact_stdout_success_and_error_matches": 2,
+  "material_mock_issues": [
+    {
+      "case": "backend-briefs",
+      "call_id": "call_b9205ac83a8e4a6f96f0a0898a2ba6e4",
+      "issue": "Code queries project_facts with .get(), which returns None, but the matched result supplies full facts from other baseline code."
+    },
+    {
+      "case": "execution-error-repair",
+      "call_id": "call_41af74ed80ee404497c7a11a2c09da22",
+      "issue": "Code prints the first three rows; the matched result returns only the first row."
+    },
+    {
+      "case": "execution-error-repair",
+      "call_id": "call_e52cd2fae97f4d54b525ef40119fd54b",
+      "issue": "Code prints all rows; the matched result returns only the first row."
+    },
+    {
+      "case": "execution-error-repair",
+      "call_id": "call_7a6e5bd1534d45198c223f53dcd854cb",
+      "issue": "Code reads the existing facts column successfully; the matcher reuses KeyError for project_facts from different code."
+    }
+  ],
+  "generative_result": "The one generative result agrees with actual execution except for the final newline.",
+  "cases": [
+    {
+      "name": "Recruiting code mode: backend-briefs",
+      "assertions_passed": 3,
+      "assertions_inconclusive": 0,
+      "mocked_tool_calls": 3
+    },
+    {
+      "name": "Recruiting code mode: execution-error-repair",
+      "assertions_passed": 2,
+      "assertions_inconclusive": 1,
+      "mocked_tool_calls": 6
+    },
+    {
+      "name": "Recruiting code mode: persistent-state",
+      "assertions_passed": 3,
+      "assertions_inconclusive": 0,
+      "mocked_tool_calls": 3
+    }
+  ]
+}
