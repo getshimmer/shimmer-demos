@@ -14,7 +14,12 @@ from recruiting_code_mode.tools import build_tools, python_sandbox
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prompt")
+    parser.add_argument(
+        "prompt",
+        nargs="+",
+        metavar="PROMPT",
+        help="One or more user messages, in conversation order.",
+    )
     args = parser.parse_args()
     if not os.environ.get("LANGSMITH_API_KEY") or tracing_is_enabled() is not True:
         parser.error("Set LANGSMITH_API_KEY and LANGSMITH_TRACING=true in .env")
@@ -22,11 +27,11 @@ if __name__ == "__main__":
     tracing_client = Client()
     client = wrap_openai(OpenAI(timeout=120, max_retries=1))
     with trace(
-        "recruiting-code-mode", client=tracing_client, inputs={"prompt": args.prompt}
+        "recruiting-code-mode", client=tracing_client, inputs={"prompt": args.prompt[0]}
     ) as run:
         with python_sandbox() as execute_python:
             answer = main.run_agent(
-                [args.prompt], client=client, tools=build_tools(execute_python)
+                args.prompt, client=client, tools=build_tools(execute_python)
             )
         run.end(outputs={"output": answer})
     tracing_client.flush()
