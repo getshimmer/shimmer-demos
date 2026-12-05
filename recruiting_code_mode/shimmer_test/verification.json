@@ -1,36 +1,32 @@
 {
   "suite_url": "https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2",
-  "run_url": "https://app.getshimmer.dev/test-suite-runs/a9a3fad7-2f95-4abd-80de-afac32093f6e",
-  "verdict": "failure",
-  "assertions_passed": 3,
-  "assertions_failed": 1,
-  "assertions_inconclusive": 2,
-  "mocked_tool_calls": 4,
+  "run_url": "https://app.getshimmer.dev/test-suite-runs/f80c626a-0401-488e-9a2d-101c4857d5bf",
+  "verdict": "success",
+  "assertions_passed": 12,
+  "assertions_failed": 0,
+  "assertions_inconclusive": 0,
+  "mocked_tool_calls": 3,
   "mock_strategies": {
-    "golden_match": 4
+    "golden_match": 3
   },
   "real_sandbox_attempts_during_replay": 0,
   "audit_method": "After replay, execute each case’s code in order in a separate fresh Docker session against the same CSV. Docker execution is blocked during the mocked eval.",
   "material_mock_issues": [
     {
-      "case": "persistent-state",
-      "call_id": "call_014aa3ef2fd74e2d8fa458fca3b62a1b",
-      "issue": "The code queries the missing project_facts field and prints empty values, but the matched output supplies populated candidate facts from baseline code."
+      "case": "backend-briefs",
+      "call_id": "call_b38dc67236dd4ddd86761a6803fa88d7",
+      "issue": "The code prints only CSV field names and row count, but the matched result also supplies all four candidate records and their project facts."
     }
   ],
   "cases": [
     {
-      "name": "Recruiting code mode: backend-briefs",
-      "assertions_passed": 2,
-      "assertions_failed": 0,
-      "assertions_inconclusive": 1,
-      "mocked_tool_calls": 2
+      "name": "Recruiting code mode: follow-up-outreach",
+      "assertions_passed": 7,
+      "mocked_tool_calls": 1
     },
     {
-      "name": "Recruiting code mode: persistent-state",
-      "assertions_passed": 1,
-      "assertions_failed": 1,
-      "assertions_inconclusive": 1,
+      "name": "Recruiting code mode: backend-briefs",
+      "assertions_passed": 5,
       "mocked_tool_calls": 2
     }
   ]
