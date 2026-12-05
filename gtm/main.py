@@ -1,13 +1,13 @@
 """A GTM outreach agent with three local CRM tools."""
 
-import argparse
-
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from gtm.tools import ROOT, TOOLS, Tool
+from gtm.tools import ROOT, Tool
 
 load_dotenv(ROOT.parent / ".env")
+
+MODEL = "gpt-6-luna"
 
 PROMPT = """You prepare outreach drafts for Shimmer's engineering audience.
 Search the CRM by company name, then read the matching account's context before
@@ -32,23 +32,24 @@ def run_agent(
     *,
     client: OpenAI,
     tools: dict[str, Tool],
+    model: str = MODEL,
 ) -> str:
     tool_specs = [
         {
             "type": "function",
             "name": name,
             "description": description,
-            "parameters": model.model_json_schema(),
+            "parameters": schema.model_json_schema(),
             "strict": True,
         }
-        for name, (model, _, description) in tools.items()
+        for name, (schema, _, description) in tools.items()
     ]
     history = []
     for message in messages:
         history.append({"role": "user", "content": message})
         for _ in range(8):
             response = client.responses.create(
-                model="gpt-6-luna",
+                model=model,
                 instructions=PROMPT,
                 input=history,
                 tools=tool_specs,
@@ -65,8 +66,8 @@ def run_agent(
                     raise RuntimeError("The agent returned no answer")
                 break
             for call in calls:
-                model, function, _ = tools[call.name]
-                arguments = model.model_validate_json(call.arguments).model_dump()
+                schema, function, _ = tools[call.name]
+                arguments = schema.model_validate_json(call.arguments).model_dump()
                 result = function(**arguments)
                 output = (
                     result
@@ -84,10 +85,3 @@ def run_agent(
             raise RuntimeError("Agent exceeded eight model steps")
     return response.output_text
 
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prompt")
-    args = parser.parse_args()
-    client = OpenAI(timeout=120, max_retries=1)
-    print(run_agent([args.prompt], client=client, tools=TOOLS))

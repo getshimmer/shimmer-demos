@@ -3,7 +3,7 @@
 from langsmith import traceable
 from langsmith.wrappers import wrap_openai
 from openai import OpenAI
-from shimmer import ShimmerTest, UserMessage
+from shimmer import RunInput, ShimmerTest
 from shimmer.openai import shim_openai
 
 from gtm import main
@@ -18,13 +18,14 @@ class GTMTest(ShimmerTest):
     suite = "gtm"
 
     @traceable(name="gtm-outreach")
-    def run(self, messages: list[UserMessage]) -> str:
+    def run(self, run_input: RunInput) -> str:
         client = shim_openai(wrap_openai(OpenAI(timeout=120, max_retries=1)))
         return main.run_agent(
-            [message.text for message in messages],
+            [message.text for message in run_input.messages],
             client=client,
             tools={
-                name: (model, execute_tool, description)
-                for name, (model, _, description) in TOOLS.items()
+                name: (schema, execute_tool, description)
+                for name, (schema, _, description) in TOOLS.items()
             },
+            model=run_input.params.get("model", main.MODEL),
         )
