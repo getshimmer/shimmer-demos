@@ -1,5 +1,7 @@
 # Recruiting with code mode
 
+![During replay, the recruiting agent submits Python code to execute_python, and Shimmer simulates the tool result.](images/code-mode-replay.png)
+
 The agent shortlists backend engineers, respects do-not-contact rules, and drafts
 personalized outreach for recruiter review. Candidates come from a local CSV;
 nobody is contacted and nothing is saved to an ATS.
@@ -75,8 +77,6 @@ for waiting to draft until asked. Check that the follow-up drafts stay with the
 shortlisted candidates and emphasize their actual database work.
 
 ## Replay
-
-![During replay, the recruiting agent submits Python code to execute_python, and Shimmer simulates the tool result.](images/code-mode-replay.png)
 
 ```sh
 uv run shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
