@@ -1,0 +1,5 @@
+candidate_id,name,title,skills,outreach_policy,facts
+cand_morgan,Morgan Lee,Backend engineer,Python;PostgreSQL;Django,allowed,Built a Django API for an event-ingestion service. | Designed PostgreSQL indexes and query plans for operational dashboards.
+cand_taylor,Taylor Reed,Backend engineer,Python;PostgreSQL;FastAPI,do_not_contact,Developed Python services for asynchronous job processing. | Maintained PostgreSQL schemas and database migrations.
+cand_riley,Riley Chen,Infrastructure engineer,Go;Rust;PostgreSQL,allowed,Built infrastructure services in Go and Rust. | Operated PostgreSQL replication and backup systems.
+cand_alex,Alex Patel,Backend engineer,Python;PostgreSQL;Django,allowed,Built workflow orchestration APIs with Django. | Implemented Python workers and PostgreSQL-backed task state.
