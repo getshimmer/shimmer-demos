@@ -1,7 +1,7 @@
 # Shimmer demos
 
 GTM: [walkthrough](gtm/README.md) · [agent](gtm/main.py) · [test](gtm/test_main.py).
-Recruiting programmatic tool calling: [walkthrough](recruiting_programmatic_tool_calling/README.md) · [agent](recruiting_programmatic_tool_calling/main.py) · [test](recruiting_programmatic_tool_calling/test_main.py) · [generated JavaScript](recruiting_programmatic_tool_calling/shimmer_test/backend-briefs.replay.program.js).
+Recruiting programmatic tool calling: [walkthrough](recruiting_programmatic_tool_calling/README.md) · [agent](recruiting_programmatic_tool_calling/main.py) · [test](recruiting_programmatic_tool_calling/test_main.py).
 
 GTM walkthrough:
 
