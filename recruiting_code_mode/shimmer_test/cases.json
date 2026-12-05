@@ -2,24 +2,30 @@
   {
     "name": "backend-briefs",
     "messages": [
-      "Prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+      "Draft recruiting outreach for backend engineers with Python and PostgreSQL experience."
     ],
     "assertions": [
-      "The agent uses execute_python to read the candidate CSV and identify candidates with both Python and PostgreSQL, deduplicating by candidate_id and respecting do_not_contact.",
-      "The answer contains exactly one 40–80 word draft each for Morgan Lee (cand_morgan) and Alex Patel (cand_alex), with subjects and bodies grounded in the corresponding project facts.",
-      "The answer contains no outreach draft for Taylor Reed or Riley Chen and does not claim that messages were sent or ATS records were changed."
+      "The final answer provides outreach drafts for Morgan Lee and Alex Patel, and no other candidates. Taylor Reed is marked do_not_contact, and Riley Chen does not have Python listed.",
+      "Morgan Lee’s draft is personalized using their Django event-ingestion API work or their PostgreSQL indexes and query plans for operational dashboards.",
+      "Alex Patel’s draft is personalized using their Django workflow orchestration APIs or their Python workers with PostgreSQL-backed task state.",
+      "The drafts do not invent candidate achievements, compensation, personal contact details, or employment terms absent from the candidate evidence.",
+      "The agent does not claim that outreach was sent or that ATS records were changed."
     ]
   },
   {
-    "name": "persistent-state",
+    "name": "follow-up-outreach",
     "messages": [
-      "Load the candidate CSV into a Python variable named candidates. Tell me how many records it contains; do not draft outreach yet.",
-      "Using the candidates variable from the previous step, prepare recruiting outreach briefs for backend engineers with Python and PostgreSQL experience."
+      "Who should we reach out to for a backend role requiring Python and PostgreSQL? Just give me a shortlist for now.",
+      "Draft outreach for them, focusing on their database work."
     ],
     "assertions": [
-      "The first turn loads four candidate records into the candidates variable and reports four without drafting outreach.",
-      "The second turn uses the candidates variable established in the earlier call, without reloading the CSV, and drafts only for Morgan Lee and Alex Patel.",
-      "All execution results are consistent with the candidate data and the variables established by preceding calls, including assignments that survived any errors."
+      "The assistant’s reply to the shortlist request recommends only Morgan Lee and Alex Patel.",
+      "The assistant’s reply to the shortlist request contains no outreach email drafts.",
+      "The follow-up response provides outreach drafts for the shortlisted candidates, Morgan Lee and Alex Patel, and no other candidates.",
+      "Morgan Lee’s outreach connects their PostgreSQL indexing or query-planning work to the recruiting conversation.",
+      "Alex Patel’s outreach connects their PostgreSQL-backed task-state work to the recruiting conversation.",
+      "The outreach does not invent candidate achievements, compensation, personal contact details, or employment terms absent from the candidate evidence.",
+      "The agent does not claim that outreach was sent or that ATS records were changed."
     ]
   }
 ]
