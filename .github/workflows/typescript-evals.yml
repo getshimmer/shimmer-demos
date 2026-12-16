@@ -1,0 +1,73 @@
+name: TypeScript demo evals
+run-name: ${{ github.event.label.name }} · PR ${{ github.event.pull_request.number }}
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  eval:
+    if: >-
+      github.repository == 'getshimmer/shimmer-demos' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.state == 'open' &&
+      github.actor_id == '364936284' &&
+      github.triggering_actor == 'shimmer-eng' &&
+      (github.event.label.name == 'run-ts-gtm-evals' ||
+       github.event.label.name == 'run-ts-code-mode-evals')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    concurrency:
+      group: typescript-evals-${{ github.event.label.name }}-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - name: Verify the approved PR commit is still current
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const {data: pr} = await github.rest.pulls.get({
+              ...context.repo, pull_number: context.payload.pull_request.number,
+            });
+            if (pr.state !== 'open' || pr.head.sha !== context.payload.pull_request.head.sha ||
+                !pr.labels.some(label => label.name === context.payload.label.name)) {
+              core.setFailed('PR changed or label removed. Reapply the label to the reviewed commit.');
+            }
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm test
+
+      - name: Replay the selected suite using Shimmer OIDC
+        env:
+          LABEL: ${{ github.event.label.name }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_TRACING: 'true'
+          LANGSMITH_PROJECT: shimmer-demos
+          LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
+        run: |
+          case "$LABEL" in
+            run-ts-gtm-evals) suite=gtm; harness=gtm/harness.ts ;;
+            run-ts-code-mode-evals) suite=recruiting-code-mode; harness=recruiting_code_mode/harness.ts ;;
+            *) exit 1 ;;
+          esac
+          ./node_modules/.bin/shimmer suites run "$suite" --path "$harness" --workers 1

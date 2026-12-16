@@ -44,3 +44,19 @@ Use `OPENAI_MODEL` for recording and `--param model=NAME` for replay.
 Both modes call the model and upload traces to LangSmith. Use synthetic data.
 
 See also [Recruiting with code mode](recruiting_code_mode/README.md) for a Docker-backed Python tool with simulated execution during replay.
+
+## Run a suite on a pull request
+
+After reviewing the current commit, `shimmer-eng` can label an open PR from
+this repository to start a [GitHub Actions evaluation](../.github/workflows/typescript-evals.yml).
+
+| Label | Shimmer suite |
+| --- | --- |
+| `run-ts-gtm-evals` | `gtm` |
+| `run-ts-code-mode-evals` | `recruiting-code-mode` |
+
+Each run installs the locked npm dependencies, checks types, runs the offline
+tests, and replays the selected suite with real OpenAI calls and mocked tools.
+Shimmer authenticates with GitHub OIDC. The workflow uses the repository's
+OpenAI and LangSmith secrets only for replay. After pushing changes, remove
+and reapply the label to evaluate the new commit.
