@@ -12,8 +12,9 @@ The CRM is local JSON and saving writes to `.local/drafts/`; no email is sent.
 Run these commands from the repository root:
 
 ```sh
+cd python
 uv sync --locked
-cp .env.example .env
+cp ../.env.example .env
 ```
 
 Set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and

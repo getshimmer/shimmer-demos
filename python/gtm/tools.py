@@ -9,6 +9,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).parent
+SHARED = ROOT.parents[1] / "shared" / "gtm"
 
 
 class Record(BaseModel):
@@ -60,7 +61,7 @@ class ToolError(Record):
 
 ACCOUNTS = [
     Account.model_validate(item)
-    for item in json.loads((ROOT / "accounts.json").read_text())
+    for item in json.loads((SHARED / "accounts.json").read_text())
 ]
 
 
