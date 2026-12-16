@@ -16,7 +16,7 @@
   "dependencies": {
     "langsmith": "^0.14.6",
     "openai": "^7",
-    "shimmer-sdk": "file:shimmer-sdk.tgz",
+    "shimmer-sdk": "0.1.0",
     "zod": "^4"
   },
   "devDependencies": {

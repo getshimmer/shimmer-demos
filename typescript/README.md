@@ -2,10 +2,8 @@
 
 Use Node.js 22.18 or newer. Run all commands from this directory.
 
-The examples currently use the pre-release `shimmer-sdk@0.1.0` tarball.
-Place the verified `shimmer-sdk.tgz` from the SDK build here before installing.
-The archive is ignored by Git. Use the same artifact as the lockfile.
-Do not install the unrelated npm package named `shimmer`.
+Both demos use the published [shimmer-sdk](https://www.npmjs.com/package/shimmer-sdk) package.
+`npm ci` installs the SDK and its `shimmer` CLI from the lockfile.
 
 ```sh
 npm ci
