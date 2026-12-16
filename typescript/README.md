@@ -44,3 +44,5 @@ Inspect the mocked calls in the resulting run. For the subject-rewrite case,
 check whether the agent noticed the saved subject differed from its draft.
 Use `OPENAI_MODEL` for recording and `--param model=NAME` for replay.
 Both modes call the model and upload traces to LangSmith. Use synthetic data.
+
+See also [Recruiting with code mode](recruiting_code_mode/README.md) for a Docker-backed Python tool with simulated execution during replay.
