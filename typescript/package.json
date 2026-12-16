@@ -1,0 +1,22 @@
+{
+  "name": "shimmer-demos",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test *.test.ts",
+    "record:gtm": "node --env-file-if-exists=.env gtm/record.ts",
+    "shimmer": "node --env-file-if-exists=.env node_modules/.bin/shimmer"
+  },
+  "dependencies": {
+    "langsmith": "^0.14.6",
+    "openai": "^7",
+    "shimmer-sdk": "file:shimmer-sdk.tgz",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "~5.9.3"
+  }
+}
