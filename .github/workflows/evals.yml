@@ -138,8 +138,10 @@ jobs:
           python-version: '3.13'
 
       - run: uv sync --locked
+        working-directory: python
 
       - name: Run demo suite
+        working-directory: python
         env:
           SUITE_NAME: ${{ steps.approval.outputs.suite }}
           TEST_MODULE: ${{ steps.approval.outputs.module }}

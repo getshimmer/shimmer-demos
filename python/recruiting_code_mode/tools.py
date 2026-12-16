@@ -11,6 +11,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).parent
+SHARED = ROOT.parents[1] / "shared" / "recruiting_code_mode"
 
 
 class Record(BaseModel):
@@ -49,8 +50,8 @@ def build_tools(execute_python: Callable[..., Record | str]) -> dict[str, Tool]:
 @contextmanager
 def python_sandbox() -> Iterator[Callable[..., ExecutionResult]]:
     name = "shimmer-recruiting-" + uuid4().hex
-    kernel_file = ROOT / "kernel.py"
-    candidate_file = ROOT / "candidates.csv"
+    kernel_file = SHARED / "kernel.py"
+    candidate_file = SHARED / "candidates.csv"
     process = subprocess.Popen(
         [
             "docker",

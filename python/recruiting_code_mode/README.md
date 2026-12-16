@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 [main.py](main.py) runs the agent; [tools.py](tools.py) defines `execute_python`
-and provisions Docker. [kernel.py](kernel.py) executes Python inside the sandbox.
+and provisions Docker. [kernel.py](../../shared/recruiting_code_mode/kernel.py) executes Python inside the sandbox.
 Variables and files persist within a conversation. The sandbox has Python's
 standard library, no network, and no credentials.
 
@@ -23,8 +23,9 @@ standard library, no network, and no credentials.
 From the repository root:
 
 ```sh
+cd python
 uv sync --locked
-cp .env.example .env
+cp ../.env.example .env
 ```
 
 Set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and

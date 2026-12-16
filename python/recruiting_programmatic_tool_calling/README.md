@@ -14,8 +14,9 @@ direct tool calls.
 From the repository root:
 
 ```sh
+cd python
 uv sync --locked
-cp .env.example .env
+cp ../.env.example .env
 ```
 
 Set `OPENAI_API_KEY` and `LANGSMITH_API_KEY` in `.env`. Keep
