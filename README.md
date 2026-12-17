@@ -12,6 +12,21 @@ Three runnable examples of turning a LangSmith agent trace into a regression tes
 
 The shared suites require access to the Shimmer org.
 
+## Run Python evals on a pull request
+
+After reviewing the current commit, `shimmer-eng` can apply one of these labels
+to an open PR from this repository. The [Python workflow](.github/workflows/evals.yml)
+checks out the labeled commit, installs the locked dependencies, and authenticates
+to Shimmer with GitHub OIDC. It uses real model calls and mocked tool results.
+
+| Label | Shimmer suite |
+| --- | --- |
+| `run-gtm-evals` | `gtm` |
+| `run-recruiting-evals` | `recruiting-programmatic-tool-calling` |
+
+After pushing changes, review the new commit and reapply the label.
+For TypeScript, use the [TypeScript eval labels](typescript/README.md#run-a-suite-on-a-pull-request).
+
 ## Watch the GTM walkthrough
 
 https://github.com/user-attachments/assets/636896da-af3a-4e89-be72-13dccd7345b2

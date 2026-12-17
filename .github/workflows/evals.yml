@@ -1,135 +1,51 @@
-name: Demo evals
-run-name: ${{ github.event_name == 'pull_request_target' && format('{0} · PR {1}', github.event.label.name, github.event.pull_request.number) || format('{0} · PR {1}', inputs.suite, inputs.pr) }}
+name: Python demo evals
+run-name: ${{ github.event.label.name }} · PR ${{ github.event.pull_request.number }}
 
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled]
-  workflow_dispatch:
-    inputs:
-      suite:
-        description: Approved demo suite
-        required: true
-        type: choice
-        options:
-          - gtm
-          - recruiting-programmatic-tool-calling
-      request_run_id:
-        description: Workflow run that received the approved PR label
-        required: true
-        type: string
-      pr:
-        description: Approved pull request number
-        required: true
-        type: string
-      sha:
-        description: Approved pull request commit
-        required: true
-        type: string
 
 permissions: {}
 
 jobs:
-  request:
+  eval:
+    name: Python · ${{ github.event.label.name }}
     if: >-
-      github.event_name == 'pull_request_target' &&
       github.repository == 'getshimmer/shimmer-demos' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.state == 'open' &&
       github.actor_id == '364936284' &&
       github.triggering_actor == 'shimmer-eng' &&
-      contains(fromJSON('["run-gtm-evals","run-recruiting-evals"]'), github.event.label.name) &&
-      github.event.pull_request.state == 'open' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      # Dispatch from the default branch so Shimmer receives that workflow identity.
-      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
-        with:
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              ...context.repo,
-              workflow_id: 'evals.yml',
-              ref: context.payload.repository.default_branch,
-              inputs: {
-                suite: context.payload.label.name === 'run-gtm-evals'
-                  ? 'gtm' : 'recruiting-programmatic-tool-calling',
-                request_run_id: String(context.runId),
-                pr: String(context.payload.pull_request.number),
-                sha: context.payload.pull_request.head.sha,
-              },
-            });
-
-  eval:
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.repository == 'getshimmer/shimmer-demos' &&
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      ((github.actor_id == '364936284' && github.triggering_actor == 'shimmer-eng') ||
-       (github.actor == 'github-actions[bot]' && github.triggering_actor == 'github-actions[bot]'))
+      (github.event.label.name == 'run-gtm-evals' ||
+       github.event.label.name == 'run-recruiting-evals')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
-      actions: read
       contents: read
-      id-token: write
       pull-requests: read
+      id-token: write
     concurrency:
-      group: demo-evals-${{ inputs.suite }}-pr-${{ inputs.pr }}
+      group: python-evals-${{ github.event.label.name }}-pr-${{ github.event.pull_request.number }}
       cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: python
     steps:
-      - name: Verify label approval
-        id: approval
+      - name: Verify the approved PR commit is still current
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
-        env:
-          SUITE_NAME: ${{ inputs.suite }}
-          REQUEST_RUN_ID: ${{ inputs.request_run_id }}
-          PR_NUMBER: ${{ inputs.pr }}
-          PR_SHA: ${{ inputs.sha }}
         with:
           script: |
-            const suites = {
-              gtm: {label: 'run-gtm-evals', module: 'gtm.test_main'},
-              'recruiting-programmatic-tool-calling': {
-                label: 'run-recruiting-evals',
-                module: 'recruiting_programmatic_tool_calling.test_main',
-              },
-            };
-            const suiteName = process.env.SUITE_NAME;
-            if (!Object.hasOwn(suites, suiteName)) throw new Error('Unknown suite');
-            const suite = suites[suiteName];
-            const requestId = Number(process.env.REQUEST_RUN_ID);
-            const prNumber = Number(process.env.PR_NUMBER);
-            const sha = process.env.PR_SHA;
-            if (!Number.isSafeInteger(requestId) || requestId <= 0 ||
-                !Number.isSafeInteger(prNumber) || prNumber <= 0 ||
-                !/^[a-f0-9]{40}$/.test(sha)) {
-              throw new Error('Invalid label request');
-            }
-            const {data: request} = await github.rest.actions.getWorkflowRun({
-              ...context.repo, run_id: requestId,
-            });
-            if (request.event !== 'pull_request_target' ||
-                request.path.split('@')[0] !== '.github/workflows/evals.yml' ||
-                request.display_title !== `${suite.label} · PR ${prNumber}` ||
-                request.actor.id !== 364936284 ||
-                request.triggering_actor.id !== 364936284 ||
-                !request.pull_requests.some(pr => pr.number === prNumber && pr.head.sha === sha)) {
-              throw new Error('The PR commit was not requested by shimmer-eng');
-            }
             const {data: pr} = await github.rest.pulls.get({
-              ...context.repo, pull_number: prNumber,
+              ...context.repo, pull_number: context.payload.pull_request.number,
             });
-            if (pr.state !== 'open' || pr.head.sha !== sha ||
-                pr.head.repo.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
-              throw new Error('PR changed or is from a fork; reapply the label to an approved commit');
+            if (pr.state !== 'open' || pr.head.sha !== context.payload.pull_request.head.sha ||
+                !pr.labels.some(label => label.name === context.payload.label.name)) {
+              core.setFailed('PR changed or label removed. Reapply the label to the reviewed commit.');
             }
-            core.setOutput('module', suite.module);
-            core.setOutput('suite', suiteName);
 
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ inputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
@@ -138,16 +54,23 @@ jobs:
           python-version: '3.13'
 
       - run: uv sync --locked
-        working-directory: python
 
-      - name: Run demo suite
-        working-directory: python
+      - name: Replay the selected suite using Shimmer OIDC
         env:
-          SUITE_NAME: ${{ steps.approval.outputs.suite }}
-          TEST_MODULE: ${{ steps.approval.outputs.module }}
+          LABEL: ${{ github.event.label.name }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
           LANGSMITH_TRACING: 'true'
           LANGSMITH_PROJECT: shimmer-demos
           LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
-        run: uv run shimmer suites run "$SUITE_NAME" --path "$TEST_MODULE" --workers 1
+        run: |
+          case "$LABEL" in
+            run-gtm-evals)
+              suite=gtm
+              module=gtm.test_main ;;
+            run-recruiting-evals)
+              suite=recruiting-programmatic-tool-calling
+              module=recruiting_programmatic_tool_calling.test_main ;;
+            *) exit 1 ;;
+          esac
+          uv run --no-sync shimmer suites run "$suite" --path "$module" --workers 1
