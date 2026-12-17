@@ -12,7 +12,13 @@ load_dotenv(ROOT.parent / ".env")
 PROMPT = (SHARED / "prompt.txt").read_text()
 
 
-def run_agent(messages: list[str], *, client: OpenAI, tools: dict[str, Tool]) -> str:
+def run_agent(
+    messages: list[str],
+    *,
+    client: OpenAI,
+    tools: dict[str, Tool],
+    trace_id: str | None = None,
+) -> str:
     tool_specs = [
         {
             "type": "function",
@@ -28,6 +34,7 @@ def run_agent(messages: list[str], *, client: OpenAI, tools: dict[str, Tool]) ->
         history.append({"role": "user", "content": message})
         for _ in range(12):
             response = client.responses.create(
+                **({"posthog_trace_id": trace_id} if trace_id else {}),
                 model="gpt-6-luna",
                 instructions=PROMPT,
                 input=history,

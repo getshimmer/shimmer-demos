@@ -60,8 +60,9 @@ jobs:
         env:
           LABEL: ${{ github.event.label.name }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
-          LANGSMITH_TRACING: 'true'
+          LANGSMITH_API_KEY: ${{ github.event.label.name == 'run-ts-gtm-evals' && secrets.LANGSMITH_API_KEY || '' }}
+          LANGSMITH_TRACING: ${{ github.event.label.name == 'run-ts-gtm-evals' && 'true' || 'false' }}
+          POSTHOG_TRACING: ${{ github.event.label.name == 'run-ts-code-mode-evals' && 'managed-local' || 'disabled' }}
           LANGSMITH_PROJECT: shimmer-demos
           LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
         run: |
