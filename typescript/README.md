@@ -12,12 +12,15 @@ npm test
 cp ../.env.example .env
 ```
 
-The tests use local fixtures and simulated HTTP responses. To record or replay,
-set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` and
-`LANGSMITH_PROJECT=shimmer-demos` in `.env`. Set `LANGSMITH_WORKSPACE_ID` for a multi-workspace key.
+The tests use local fixtures and simulated HTTP responses. For recording and replay,
+set `OPENAI_API_KEY` in `.env`. Use [PostHog for code mode](recruiting_code_mode/README.md)
+or configure LangSmith for GTM below.
 Run `npm run shimmer -- auth login` and select the org containing your suite.
 
 ## GTM outreach
+
+Set `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` and `LANGSMITH_PROJECT=shimmer-demos`
+in `.env`. Set `LANGSMITH_WORKSPACE_ID` for a multi-workspace key.
 
 [Record](gtm/record.ts) runs the agent with a local CRM and writes drafts to
 `gtm/.local/drafts/`. No email is sent. The [harness](gtm/harness.ts) reuses
@@ -57,6 +60,7 @@ this repository to start a [GitHub Actions evaluation](../.github/workflows/type
 
 Each run installs the locked npm dependencies, checks types, runs the offline
 tests, and replays the selected suite with real OpenAI calls and mocked tools.
-Shimmer authenticates with GitHub OIDC. The workflow uses the repository's
-OpenAI and LangSmith secrets only for replay. After pushing changes, remove
+Shimmer authenticates with GitHub OIDC. Both suites use the OpenAI secret for
+replay. GTM also uses the LangSmith secret. Code mode collects PostHog events
+locally for Shimmer without sending them to PostHog. After pushing changes, remove
 and reapply the label to evaluate the new commit.

@@ -28,9 +28,10 @@ uv sync --locked
 cp ../.env.example .env
 ```
 
-Set `OPENAI_API_KEY`, `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true`, and
-`LANGSMITH_PROJECT=shimmer-demos` in `.env`. If your LangSmith key spans multiple
-workspaces, also set `LANGSMITH_WORKSPACE_ID`.
+Set `OPENAI_API_KEY`, `POSTHOG_PROJECT_TOKEN` (the project token, not a personal
+API key), and `POSTHOG_TRACING=true` in `.env`. For EU projects set
+`POSTHOG_HOST=https://eu.i.posthog.com`. Recording and replay send prompts,
+tool data, and model outputs to PostHog. Use synthetic data.
 
 ```sh
 uv run shimmer auth login
@@ -47,13 +48,12 @@ With Docker running:
 uv run python -m recruiting_code_mode.record "Draft recruiting outreach for backend engineers with Python and PostgreSQL experience."
 ```
 
-This runs the real model and Python tool in a fresh sandbox, records in LangSmith,
-and prints the LangSmith link and a JSON export. The sandbox is removed when the
-run ends. It ends with the command that imports that export into Shimmer; copy
-and run it:
+The recorder runs the real model and Python tool in a fresh sandbox, then removes
+the sandbox. It prints the PostHog trace ID and an import command for the JSON
+export. Run the printed command:
 
 ```sh
-uv run shimmer traces create --source langsmith recruiting_code_mode/.shimmer/<RUN_ID>.langsmith.json
+uv run shimmer traces create --source posthog recruiting_code_mode/.shimmer/<TRACE_ID>.posthog.json
 ```
 
 Open the imported trace in [Shimmer](https://app.getshimmer.dev), add assertions,
@@ -65,13 +65,13 @@ and add it to a suite named `recruiting-code-mode`. Start with:
 ## Replay
 
 ```sh
-uv run shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
+LANGSMITH_TRACING=false uv run --env-file .env shimmer suites run recruiting-code-mode --path recruiting_code_mode.test_main --workers 1
 ```
 
 [test_main.py](test_main.py) keeps the tool schema and replaces execution with
 `SHIMMER_REPLACE`. Before each real model call, `shim_openai` asks Shimmer to supply
 recorded or generated tool results. No Docker sandbox is provisioned during replay.
-LangSmith tracing stays enabled; the CLI manages the test-run lifecycle.
+The command disables LangSmith for this invocation so Shimmer selects PostHog.
 
 The [shared suite](https://app.getshimmer.dev/test-suites/b1a40a06-7ffb-4e4c-81ee-5203d184e7e2)
 requires access to the Shimmer org; your own org uses its own `recruiting-code-mode` suite.

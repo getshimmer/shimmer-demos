@@ -14,8 +14,10 @@
     "test:docker": "TEST_DOCKER=1 node --test code-mode.test.ts"
   },
   "dependencies": {
+    "@posthog/ai": "^8.25.2",
     "langsmith": "^0.14.6",
     "openai": "^7",
+    "posthog-node": "^6.10.3",
     "shimmer-sdk": "0.1.0",
     "zod": "^4"
   },

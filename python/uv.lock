@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.14"
 
 [[package]]
@@ -321,6 +321,21 @@ wheels = [
 ]
 
 [[package]]
+name = "posthog"
+version = "8.17.12"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "distro" },
+    { name = "requests" },
+    { name = "typing-extensions" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fa/9e/cfbcff629c37139f88aa4d096f351e69c81598c3ef16cb458b056f17c43b/posthog-8.17.12.tar.gz", hash = "sha256:c59098bcc49f52c6a45a3579001e81b95eacb46ca40cd9922b14c5e0a9aa2172", size = 605194, upload-time = "2026-12-17T19:42:57.566Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1f/cb/9e56a2264cbdcdfa942a600e04f266019beec0ceee828dc273bb0e09ab8c/posthog-8.17.12-py3-none-any.whl", hash = "sha256:3a68c386ce7f11d572c26d4d8481ddf935e08f2b0e16262db4b1aa8923d3ee16", size = 689208, upload-time = "2026-12-17T19:42:55.612Z" },
+]
+
+[[package]]
 name = "pydantic"
 version = "2.14.4"
 source = { registry = "https://pypi.org/simple" }
@@ -428,7 +443,7 @@ dependencies = [
     { name = "openai" },
     { name = "pydantic" },
     { name = "python-dotenv" },
-    { name = "shimmer-sdk" },
+    { name = "shimmer-sdk", extra = ["posthog"] },
 ]
 
 [package.metadata]
@@ -437,25 +452,28 @@ requires-dist = [
     { name = "openai", specifier = ">=3.45,<4" },
     { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "python-dotenv", specifier = ">=1,<2" },
-    { name = "shimmer-sdk", specifier = "==0.7.0" },
+    { name = "shimmer-sdk", extras = ["posthog"], specifier = "==0.10.0" },
 ]
 
 [[package]]
 name = "shimmer-sdk"
-version = "0.7.0"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "filelock" },
     { name = "httpx" },
     { name = "httpx2" },
-    { name = "langsmith" },
-    { name = "openai" },
     { name = "pydantic" },
     { name = "time-machine" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d3/6c/acd1a5ac8cb6e47b1c4e669d26f20e244031ad62b76cc72e17258f99955e/shimmer_sdk-0.7.0.tar.gz", hash = "sha256:72cdcde8b2c88c22b0b230182544aad497dd5264b8be92458d27ea43f8877a27", size = 38241, upload-time = "2026-12-05T15:08:21.117Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/a5/1665dad25f355bbd15888ee8242899dd64e48ea6a986807ddb0f576aadbd/shimmer_sdk-0.10.0.tar.gz", hash = "sha256:9d9ba66138649ae3557f7c1ee535cd918fc66115bf61cf2080daf1e07edfeaf5", size = 49103, upload-time = "2026-12-16T15:05:21.125Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d4/aa/5b6627ac9e6571f63cb0336dbfd04f4281454d1f3d066fa38d6148f5392c/shimmer_sdk-0.7.0-py3-none-any.whl", hash = "sha256:f8471ba884e5ac3a07760a3a02a5108b17d06417063b9383d23cc40cbef3c276", size = 34730, upload-time = "2026-12-05T15:08:19.967Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/e9/f7b412bd352c92bbdf79ec4aa6b62b977d5f7e53df52b785ee35dc3c4029/shimmer_sdk-0.10.0-py3-none-any.whl", hash = "sha256:7244127fcc02fd99b23fe56f8d631ab504ad74e150aa265a4665a61e9cd85658", size = 46575, upload-time = "2026-12-16T15:05:19.663Z" },
+]
+
+[package.optional-dependencies]
+posthog = [
+    { name = "posthog" },
 ]
 
 [[package]]

@@ -1,10 +1,12 @@
 """Replay recruiting with real model calls and mocked Python execution."""
 
-from langsmith import traceable
-from langsmith.wrappers import wrap_openai
-from openai import OpenAI
+import os
+from uuid import uuid4
+
+from posthog.ai.openai import OpenAI
 from shimmer import RunInput, ShimmerTest
 from shimmer.openai import shim_openai
+from shimmer.posthog import shimmer_posthog
 
 from recruiting_code_mode import main
 from recruiting_code_mode.tools import build_tools
@@ -17,11 +19,17 @@ def execute_python(code: str) -> str:
 class RecruitingTest(ShimmerTest):
     suite = "recruiting-code-mode"
 
-    @traceable(name="recruiting-code-mode")
     def run(self, run_input: RunInput) -> str:
-        client = shim_openai(wrap_openai(OpenAI(timeout=120, max_retries=1)))
+        key = (
+            "phc_local"
+            if os.getenv("POSTHOG_TRACING") == "managed-local"
+            else os.environ["POSTHOG_PROJECT_TOKEN"]
+        )
+        posthog = shimmer_posthog(key, host=os.getenv("POSTHOG_HOST"))
+        client = shim_openai(OpenAI(posthog_client=posthog, timeout=120, max_retries=1))
         return main.run_agent(
             [message.text for message in run_input.messages],
             client=client,
             tools=build_tools(execute_python),
+            trace_id=str(uuid4()),
         )

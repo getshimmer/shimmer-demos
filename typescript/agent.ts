@@ -1,5 +1,6 @@
-import type OpenAI from "openai";
 import type {
+  Response,
+  ResponseCreateParamsNonStreaming,
   ResponseInput,
   FunctionTool,
 } from "openai/resources/responses/responses";
@@ -35,9 +36,14 @@ export interface Agent {
 
 export async function runAgent(
   agent: Agent,
-  client: OpenAI,
+  client: {
+    responses: {
+      create(input: ResponseCreateParamsNonStreaming): Promise<Response>;
+    };
+  },
   messages: string[],
   model = "gpt-6-luna",
+  posthogTraceId?: string,
 ) {
   if (!messages.length) throw new Error("Supply at least one message");
   const history: ResponseInput = [];
@@ -48,6 +54,7 @@ export async function runAgent(
       if (step >= agent.maxSteps)
         throw new Error("Agent exceeded its step limit");
       const response = await client.responses.create({
+        ...(posthogTraceId ? { posthogTraceId } : {}),
         model,
         instructions: agent.instructions,
         input: [...history],
